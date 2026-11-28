@@ -111,3 +111,9 @@ def docs_page(path: str) -> str:
         raise ResourceError(str(exc)) from exc
     except KeyError as exc:
         raise ResourceError(exc.args[0]) from exc
+
+
+if __name__ == "__main__":
+    # Lets MCP configs launch with `uv run python -m oc_fastmcp.servers.docs_local`,
+    # which works from any cwd (a relative file path for `fastmcp run` does not).
+    mcp.run()

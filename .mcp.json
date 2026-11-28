@@ -3,7 +3,7 @@
     "fastmcp-docs-local": {
       "type": "stdio",
       "command": "uv",
-      "args": ["run", "fastmcp", "run", "src/oc_fastmcp/servers/docs_local.py"]
+      "args": ["run", "python", "-m", "oc_fastmcp.servers.docs_local"]
     },
     "fastmcp-docs": {
       "type": "http",
