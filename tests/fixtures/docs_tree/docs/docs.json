@@ -1,0 +1,18 @@
+{
+  "navigation": {
+    "versions": [
+      {
+        "version": "v4",
+        "dropdowns": [
+          {
+            "dropdown": "Documentation",
+            "groups": [
+              {"group": "Servers", "pages": ["servers/tools", {"group": "Nested", "pages": ["servers/resources"]}]},
+              {"group": "Clients", "pages": ["clients/client", "clients/not-a-page"]}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

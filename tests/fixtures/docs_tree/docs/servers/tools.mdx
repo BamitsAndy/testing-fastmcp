@@ -1,0 +1,33 @@
+---
+title: Tools
+sidebarTitle: Tools
+description: Expose functions as executable capabilities.
+icon: wrench
+---
+
+import { VersionBadge } from '/snippets/version-badge.mdx'
+
+<VersionBadge version="4.1.0" />
+
+Tools are Python functions. Mention `<Note>` stays as inline code.
+
+<Tip>
+Functions with `*args` are not supported.
+</Tip>
+
+```python
+from typing import Generic, TypeVar
+T = TypeVar("T")
+class Box(Generic[T]):  # <T> and <Tip> must survive inside fences
+    pass
+```
+
+<ParamField body="name" type="str">
+The tool name.
+</ParamField>
+
+<Card title="Read more" icon="book" href="/servers/resources">
+Resources docs.
+</Card>
+
+<Icon icon="github" style={{width: 14px}} />

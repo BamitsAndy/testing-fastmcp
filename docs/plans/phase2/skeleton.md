@@ -5,7 +5,7 @@ Each stage has a primer, `stage_NN_<slug>.md`. To start one, open a new Claude C
 ## Stages
 | # | Stage | Type | Depends on | Main output | Done when |
 |---|---|---|---|---|---|
-| 01 | [Local docs knowledge base](stage_01_local_docs.md) | core | — | Version-matched docs in `.cache/`, `servers/docs_local.py` | Searching local docs returns 4.2.6 pages; tests pass |
+| 01 ✅ | [Local docs knowledge base](stage_01_local_docs.md) | core | — | Version-matched docs in `.cache/`, `servers/docs_local.py` | Searching local docs returns 4.2.6 pages; tests pass |
 | 02 | [CSV toolkit](stage_02_csv_toolkit.md) | core | — | `lib/csvtools.py`, `servers/csv_server.py`, `clients/csv_client.py`, `data/*.csv` | Single and workflow tools work over stdio + HTTP; tests pass |
 | 03 | [Library → MCP generator](stage_03_library_generator.md) | core | 02 | `generator/` module that turns a module's functions into tools | The generated `csvtools` server matches the hand-wired one; `statistics` works too |
 | 04 | [Composition and proxy](stage_04_composition_proxy.md) | lab | 02 | `experiments/04_proxy/`, `docs/reference/composition_proxy.md` | Mount, proxy (stdio + remote) and ClientGroup all shown working |

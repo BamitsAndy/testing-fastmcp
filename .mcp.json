@@ -1,5 +1,10 @@
 {
   "mcpServers": {
+    "fastmcp-docs-local": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "fastmcp", "run", "src/oc_fastmcp/servers/docs_local.py"]
+    },
     "fastmcp-docs": {
       "type": "http",
       "url": "https://gofastmcp.com/mcp"

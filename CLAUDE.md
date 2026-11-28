@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stage primers are written; no stage has started.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stage 01 (local docs) is done; next is Stage 02.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
@@ -16,9 +16,10 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - Use the standalone `fastmcp` package, not `mcp.server.fastmcp`.
 
 ## Docs lookup order
-1. Docs MCP server `fastmcp-docs` (`.mcp.json`) → tool `search_fast_mcp`.
-2. Fetch the page as markdown by appending `.md` to its URL.
-3. Index: `https://gofastmcp.com/docs/llms.txt` (snapshot in `docs/reference/llms.txt`, fetched 2026-11-28).
+1. Local docs MCP server `fastmcp-docs-local` (`.mcp.json`, **matched to 4.2.6**) → `search_docs`, then `read_page`. Needs the one-time fetch (see Run commands).
+2. Remote docs MCP server `fastmcp-docs` → `search_fast_mcp`. Tracks `main`: use it for "what's new" or when the local docs have no answer.
+3. Fetch the page as markdown by appending `.md` to its URL.
+4. Index: `https://gofastmcp.com/docs/llms.txt` (snapshot in `docs/reference/llms.txt`, fetched 2026-11-28).
 - **Never load `llms-full.txt` whole.**
 
 ## Skills (`.claude/skills/`, installed with `npx skills add https://gofastmcp.com --skill <name> -a claude-code --copy`)
@@ -28,6 +29,8 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 ## Layout
 - `src/oc_fastmcp/servers/`: FastMCP servers. Each module exposes a module-level `mcp = FastMCP(...)`.
 - `src/oc_fastmcp/clients/`: FastMCP clients, runnable as `uv run python -m oc_fastmcp.clients.<name>`.
+- `src/oc_fastmcp/lib/`: plain-Python libraries used by servers. `src/oc_fastmcp/scripts/`: maintenance scripts (`python -m oc_fastmcp.scripts.<name>`).
+- `.cache/` (gitignored): fetched docs.
 - `tests/`: pytest. Test servers through the in-memory `Client(mcp)` (no network). `asyncio_mode = "auto"`, so no `@pytest.mark.asyncio`.
 - `data/`: sample datasets. `experiments/`: throwaway scripts (never imported by `src/`).
 - `docs/plans/`: phase plans and backlog. `docs/plans/phase2/` holds the outcomes, the skeleton plan and the stage primers. `docs/reference/`: notes, version mapping, llms.txt snapshot.
@@ -39,6 +42,12 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - List / call via stdio: `uv run fastmcp list src/oc_fastmcp/servers/hello.py` · `uv run fastmcp call src/oc_fastmcp/servers/hello.py add a=2 b=3`
 - List / call via HTTP: `uv run fastmcp list http://127.0.0.1:8765/mcp --auth none` · `uv run fastmcp call http://127.0.0.1:8765/mcp greet name=World --auth none`
 - Docs client: `uv run python -m oc_fastmcp.clients.docs_client ["query"]`
+- Local docs (`docs_local`):
+  - Fetch once (network, about 12 s): `uv run python -m oc_fastmcp.scripts.fetch_docs [VERSION] [--force]` → `.cache/fastmcp-docs/v4.2.6/`. Re-run after bumping fastmcp.
+  - Search: `uv run fastmcp call src/oc_fastmcp/servers/docs_local.py search_docs query="tool transformation"`
+  - Read: `uv run fastmcp call src/oc_fastmcp/servers/docs_local.py read_page path=servers/tools`
+  - Other tools: `list_sections`, `docs_version`; resource `docs://{path*}`. `OC_FASTMCP_DOCS_DIR` overrides the docs root.
+- Windows: `fastmcp call` output garbles non-ASCII (e.g. `…`) unless `PYTHONIOENCODING=utf-8` is set.
 - `fastmcp run` ignores `if __name__ == "__main__"`.
 
 ## Definition of done

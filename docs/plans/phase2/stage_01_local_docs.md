@@ -1,6 +1,6 @@
 # Stage 01: Local docs knowledge base
 
-**Type:** core · **Depends on:** — · **Status:** not started
+**Type:** core · **Depends on:** — · **Status:** done 2026-11-28 ([plan and results](stage_01_local_docs_plan.md))
 
 ## Goal
 Give agents (Claude Code now, opencode later) offline FastMCP docs that match the installed **4.2.6**, and serve them through a small FastMCP server we own. That server is our first real dogfood server.
