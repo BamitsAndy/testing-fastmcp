@@ -4,7 +4,7 @@ import sys
 
 from oc_fastmcp.lib.paths import find_repo_root
 
-LAB_DIRS = [find_repo_root() / "experiments" / "05_discovery"]
+LAB_DIRS = [find_repo_root() / "experiments" / lab for lab in ("05_discovery", "07_apps")]
 
 for lab in LAB_DIRS:
     if str(lab) not in sys.path:

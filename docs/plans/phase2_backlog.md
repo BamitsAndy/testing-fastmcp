@@ -32,3 +32,8 @@ Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/
 - (Stage 05) A slimmer BM25 `search_result_serializer` (name + one-line description + required params): a search currently returns ~8 K chars of full schemas.
 - (Stage 05 → 09) Run the benchmark tasks with real local models in each discovery mode and record the success rate, not just the cost.
 - (Stage 05) Auth-scoped session visibility (`ctx.enable_components`): without auth it leaks (in-memory) or raises (HTTP) on modern connections.
+- (Stage 07) Report upstream: in a `FastMCPApp` UI tool, `ToolResult(structured_content=PrefabApp(...))` serializes without the app name, so `CallTool` references aren't rewritten when mounted (`tools/base.py:187`). Also `CallTool(result_key=...)` is silently dropped in prefab-ui 0.21.1. Repro in `docs/reference/apps.md` gotchas A/B.
+- (Stage 07) Claude Code hands App tools' `structuredContent` (the Prefab JSON, ~40 K chars for `csv_dashboard`) to the model instead of the `content` summary, and no host advertises `io.modelcontextprotocol/ui`. Options: gate on client name (`claude-code`), a `text_only` argument, or a slimmer initial state (lazy-load table rows with `on_mount` → `CallTool`).
+- (Stage 07, stretch) Render check in Claude Desktop (stdio entry in `claude_desktop_config.json` → `uv run --directory <repo> python -m oc_fastmcp.servers.csv_dashboard`), and record the Apps rows for it in `host_support.md`.
+- (Stage 07 → 09) Generative UI with a real model: `experiments/07_apps/generative.py` (`generate_prefab_ui` runs model-written Prefab code in a Pyodide sandbox).
+- (Stage 07) Dashboard filters: a `where` builder in the UI (column / op / value) passed through `dashboard_view`.

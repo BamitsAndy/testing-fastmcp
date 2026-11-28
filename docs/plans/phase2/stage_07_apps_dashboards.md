@@ -1,6 +1,6 @@
 # Stage 07: Apps and dashboards
 
-**Type:** lab → core (dashboard) · **Depends on:** 02 · **Status:** not started
+**Type:** lab → core (dashboard) · **Depends on:** 02 · **Status:** done 2026-11-28 (dev-apps rendering verified with screenshots; Claude Code host check done; Claude Desktop check deferred as a stretch goal). Plan + results: [stage_07_apps_dashboards_plan.md](stage_07_apps_dashboards_plan.md). Findings: `docs/reference/apps.md`.
 
 ## Goal
 Try FastMCP Apps, which are interactive UIs rendered in the host conversation:

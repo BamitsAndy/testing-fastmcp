@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–06 are done; next is 07.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–07 are done; next is 08.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
@@ -11,7 +11,7 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - Do not install anything globally.
 
 ## FastMCP version
-- Installed: **fastmcp==4.2.6** (exact pin in `pyproject.toml`). This is **FastMCP 4**.
+- Installed: **fastmcp==4.2.6** (exact pin in `pyproject.toml`, extras `apps,code-mode`; `prefab-ui` 0.21.1). This is **FastMCP 4**.
 - Docs mapping: unversioned pages = FastMCP 4 (use these). `/docs/v3/` pages = FastMCP 3 (ignore). The docs follow `main` and may be ahead of 4.2.6: check "New in version X" notes, and when unsure read the installed source in `.venv/Lib/site-packages/fastmcp`.
 - Use the standalone `fastmcp` package, not `mcp.server.fastmcp`.
 
@@ -68,7 +68,12 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - Discovery lab (`experiments/05_discovery/`, see `docs/reference/discovery.md`):
   - Benchmark: `uv run python experiments/05_discovery/benchmark.py` · Code Mode demo + sandbox limits: `uv run python experiments/05_discovery/code_mode_demo.py`
   - `uv run fastmcp list experiments/05_discovery/code_mode_server.py` → only `search`, `get_schema`, `execute` (84-tool catalog)
-- Labs: `experiments/04_proxy/`, `experiments/05_discovery/` and `experiments/06_skills/` (each has a README). Lab tests live in `tests/experiments/` (its conftest puts the lab folders on `sys.path`).
+- CSV dashboard App (`csv_dashboard`: `FastMCPApp`, entry `csv_dashboard` + app-only backend `dashboard_view`; `.mcp.json` entry `oc-csv-dashboard`; see `docs/reference/apps.md`):
+  - Browser preview (network on first run): `uv run fastmcp dev apps src/oc_fastmcp/servers/csv_dashboard.py --no-reload` → open the printed `http://127.0.0.1:8080/?token=...` URL. On Windows always pass `--no-reload` (with reload, port 8000 can stay taken after stopping).
+  - Claude Code doesn't render Apps and passes the tool's `structuredContent` (the ~40 K-char UI JSON) to the model, not the text summary.
+- Apps lab (`experiments/07_apps/`): `quickstart.py`, `csv_table.py` (`show_dataset`), `csv_chart.py` (`chart_column`), `custom_html.py`, `generative.py`; preview any with `uv run fastmcp dev apps experiments/07_apps/<file> --no-reload`. What hosts get back: `uv run python experiments/07_apps/host_check.py`.
+  - Verify rendering without a person: `experiments/07_apps/screenshot/devshot.sh SERVER LAUNCH_JSON OUT.png [WAIT] [STEPS]` (headless Chrome, clicks allowed). Host check in Claude Code: a headless `claude -p --permission-mode default --strict-mcp-config --mcp-config <one-server.json> ...` run (see `docs/reference/apps.md`).
+- Labs: `experiments/04_proxy/`, `experiments/05_discovery/`, `experiments/06_skills/` and `experiments/07_apps/` (each has a README). Lab tests live in `tests/experiments/` (its conftest puts the lab folders on `sys.path`).
 - `pytest-timeout` is on: `timeout = 120` per test (`pyproject.toml`).
 - `fastmcp list/call <file.py>` does **not** pass project env vars (`OC_FASTMCP_*`) to the server: the stdio client forwards only a safe list. Use HTTP, an MCP config `env`, or `StdioTransport(env=...)`.
 - A source containing `:` (e.g. `"uv run fastmcp run https://..."`) needs `fastmcp list --command "..."`.

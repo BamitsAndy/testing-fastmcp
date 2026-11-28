@@ -32,6 +32,10 @@ Which FastMCP features work in which host. Every lab adds rows. Started in Stage
 | Code Mode (client `CodeModeClient`) | ✅ | n/a (client-side) | n/a | 05 |
 | Visibility by tag (`disable(tags=...)`) | ✅ | untested | untested | 05 |
 | Per-session unlock (`ctx.enable_components`) | ⚠️ [13] | untested | untested | 05 |
+| Apps (Prefab: `app=True`, `FastMCPApp`) | ✅ [15] structure only | ⚠️ [16] no rendering; model reads the UI JSON | untested (09) | 07 |
+| Apps (custom HTML, `ui://` resource) | ✅ [15] | untested (expect as [16]) | untested (09) | 07 |
+| App-only tool visibility (`visibility: ["app"]`) | ⚠️ [17] listed and callable | ✅ hidden from the model | untested (09) | 07 |
+| Generative UI (`GenerativeUI` provider) | ✅ tools listed; `search_prefab_components` works | untested | untested (09) | 07 |
 
 ## Notes
 1. Claude Code starts stdio servers from the session's cwd, so `fastmcp run src/...py` fails
@@ -58,3 +62,6 @@ Which FastMCP features work in which host. Every lab adds rows. Started in Stage
 12. Needs the `fastmcp[code-mode]` extra (pydantic-monty). Experimental in 4.2.6. `call_tool` inside `execute` returns structured content (`{"result": x}` for primitives).
 13. Scoped per session only on legacy (2025-11-25) connections. On modern connections without auth it leaks to every client in-memory and raises over HTTP.
 14. Verified 2026-11-28: `oc-gateway-code` lists only `search`, `get_schema`, `execute` (`mcp__oc-gateway-code__*`). For the T3 question ("profile people, then the mean salary for names containing 'an'") the model ran `search` → `get_schema` → one `execute` chaining `csv_profile_dataset`, `csv_column_stats` and `csv_count`: 200 rows, mean salary 62,349; 95 matches, mean 59,746.32, the same as plain `oc-gateway`. The model's first script hit the sandbox's generator-expression gotcha ([discovery.md](discovery.md) gotcha 7) and recovered with a loop. With both entries connected and no mention of Code Mode, the model chose the plain `oc-gateway` tools.
+15. Rendering verified in the `fastmcp dev apps` browser preview (2026-11-28) for the quickstart, table, chart, dashboard (including a picker → backend `CallTool` round trip) and the custom HTML card (`callServerTool`). Screenshots and details in [apps.md](apps.md). The FastMCP `Client` sees the structure only. Claude Desktop / claude.ai (rendering hosts) are untested; the Desktop check is a stretch goal in the backlog.
+16. Verified 2026-11-28 with a headless `claude -p` (Claude Code 2.1.328, only `oc-csv-dashboard` connected): Claude Code doesn't render Apps, and it hands the model the tool's `structuredContent` (the Prefab JSON: 41 K chars for `csv_dashboard`), not the `content` text summary. It identifies as `claude-code` and advertises no extensions, and neither does the dev preview (`fastmcp-dev`), so `ctx.client_supports_extension("io.modelcontextprotocol/ui")` can't tell them apart.
+17. `visibility` is metadata. The FastMCP `Client` and `fastmcp list` show app-only tools, and they stay callable directly. Hosts are expected to filter them, and Claude Code does.

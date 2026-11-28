@@ -16,6 +16,11 @@
       "args": ["run", "python", "-m", "oc_fastmcp.servers.gateway"],
       "env": { "OC_FASTMCP_GATEWAY_DISCOVERY": "code" }
     },
+    "oc-csv-dashboard": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "oc_fastmcp.servers.csv_dashboard"]
+    },
     "fastmcp-docs": {
       "type": "http",
       "url": "https://gofastmcp.com/mcp"
