@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "fastmcp-client-cli": {
+      "source": "gofastmcp.com",
+      "sourceUrl": "https://gofastmcp.com",
+      "sourceType": "well-known",
+      "computedHash": "bdde2217d4a510afe0f789e258b7b14ba970384194f295509409dfa7ba9196f8",
+      "wellKnownDigest": "sha256:d1984daf0f157651a0aa9825666e307e9e238440d21cbe19ec2d754fb9182d96"
+    },
+    "fastmcp-server": {
+      "source": "gofastmcp.com",
+      "sourceUrl": "https://gofastmcp.com",
+      "sourceType": "well-known",
+      "computedHash": "701b9aa01d0e0b8b54f0444a1bc3aacb606af339c1044d312e9acef80cbbfde6",
+      "wellKnownDigest": "sha256:0f25e00320a7a4bf16ecd16475c6d237f1e3057925e06c306ba051de0f9af509"
+    }
+  }
+}

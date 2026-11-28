@@ -1,0 +1,47 @@
+# oc_fastmcp — CLAUDE.md
+
+## Purpose and phase
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 1 complete (scaffold verified). Next: Phase 2 brainstorming.** See `docs/plans/`. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+
+## Toolchain rules
+- Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
+- Add a runtime dep: `uv add <pkg>`. Add a dev dep: `uv add --dev <pkg>`. Sync: `uv sync`.
+- Run anything through `uv run ...`.
+- Tests: `uv run pytest`. Lint: `uv run ruff check .` (format: `uv run ruff format .`).
+- Do not install anything globally.
+
+## FastMCP version
+- Installed: **fastmcp==4.2.6** (exact pin in `pyproject.toml`). This is **FastMCP 4**.
+- Docs mapping: unversioned pages = FastMCP 4 (use these). `/docs/v3/` pages = FastMCP 3 (ignore). The docs follow `main` and may be ahead of 4.2.6: check "New in version X" notes, and when unsure read the installed source in `.venv/Lib/site-packages/fastmcp`.
+- Use the standalone `fastmcp` package, not `mcp.server.fastmcp`.
+
+## Docs lookup order
+1. Docs MCP server `fastmcp-docs` (`.mcp.json`) → tool `search_fast_mcp`.
+2. Fetch the page as markdown by appending `.md` to its URL.
+3. Index: `https://gofastmcp.com/docs/llms.txt` (snapshot in `docs/reference/llms.txt`, fetched 2026-11-28).
+- **Never load `llms-full.txt` whole.**
+
+## Skills (`.claude/skills/`, installed with `npx skills add https://gofastmcp.com --skill <name> -a claude-code --copy`)
+- `fastmcp-server`: writing, extending or reviewing a FastMCP server.
+- `fastmcp-client-cli`: discovering or calling tools on any MCP server with `fastmcp list` / `fastmcp call`.
+
+## Layout
+- `src/oc_fastmcp/servers/`: FastMCP servers. Each module exposes a module-level `mcp = FastMCP(...)`.
+- `src/oc_fastmcp/clients/`: FastMCP clients, runnable as `uv run python -m oc_fastmcp.clients.<name>`.
+- `tests/`: pytest. Test servers through the in-memory `Client(mcp)` (no network). `asyncio_mode = "auto"`, so no `@pytest.mark.asyncio`.
+- `data/`: sample datasets. `experiments/`: throwaway scripts (never imported by `src/`).
+- `docs/plans/`: phase plans and backlog. `docs/reference/`: notes, version mapping, llms.txt snapshot.
+
+## Run commands (verified 2026-11-28)
+- Inspect: `uv run fastmcp inspect src/oc_fastmcp/servers/hello.py`
+- stdio (default): `uv run fastmcp run src/oc_fastmcp/servers/hello.py`
+- HTTP: `uv run fastmcp run src/oc_fastmcp/servers/hello.py --transport http --port 8765` → `http://127.0.0.1:8765/mcp`
+- List / call via stdio: `uv run fastmcp list src/oc_fastmcp/servers/hello.py` · `uv run fastmcp call src/oc_fastmcp/servers/hello.py add a=2 b=3`
+- List / call via HTTP: `uv run fastmcp list http://127.0.0.1:8765/mcp --auth none` · `uv run fastmcp call http://127.0.0.1:8765/mcp greet name=World --auth none`
+- Docs client: `uv run python -m oc_fastmcp.clients.docs_client ["query"]`
+- `fastmcp run` ignores `if __name__ == "__main__"`.
+
+## Definition of done
+- `uv run pytest` passes.
+- `uv run ruff check .` is clean.
+- The behaviour is verified by actually running it (test, CLI call or client run), not by inspection.
