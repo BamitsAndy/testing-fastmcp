@@ -1,0 +1,4 @@
+# Skill files are served over MCP byte-for-byte, with SHA-256 digests in their manifests.
+# Keep them LF on every checkout so the served bytes don't depend on core.autocrlf.
+src/oc_fastmcp/skills_served/** text eol=lf
+.claude/skills/** text eol=lf
