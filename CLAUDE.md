@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 1 complete (scaffold verified). Next: Phase 2 brainstorming.** See `docs/plans/`. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stage primers are written; no stage has started.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
@@ -30,7 +30,7 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - `src/oc_fastmcp/clients/`: FastMCP clients, runnable as `uv run python -m oc_fastmcp.clients.<name>`.
 - `tests/`: pytest. Test servers through the in-memory `Client(mcp)` (no network). `asyncio_mode = "auto"`, so no `@pytest.mark.asyncio`.
 - `data/`: sample datasets. `experiments/`: throwaway scripts (never imported by `src/`).
-- `docs/plans/`: phase plans and backlog. `docs/reference/`: notes, version mapping, llms.txt snapshot.
+- `docs/plans/`: phase plans and backlog. `docs/plans/phase2/` holds the outcomes, the skeleton plan and the stage primers. `docs/reference/`: notes, version mapping, llms.txt snapshot.
 
 ## Run commands (verified 2026-11-28)
 - Inspect: `uv run fastmcp inspect src/oc_fastmcp/servers/hello.py`

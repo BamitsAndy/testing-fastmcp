@@ -1,14 +1,21 @@
 # Phase 2 backlog
 
-Ideas deferred from Phase 1. None of these are built.
+Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/plans/phase2/skeleton.md`. New out-of-scope ideas found during a stage go at the bottom.
 
-- Brainstorm project outcomes and write stage plans.
-- Local docs knowledge base strategy (OKF, repo clone, indexed llms-full.txt and so on). Only an `llms.txt` snapshot exists now.
-- CSV tools over `data/` sample datasets.
-- Proxy / composition patterns (mounting, `fastmcp run <url>` proxying).
-- Apps / dashboards; human-in-the-loop (elicitation).
-- opencode integration with locally hosted LLMs (register servers in opencode config, test over stdio and HTTP).
-- Skills-over-MCP (`SkillsDirectoryProvider`, `fastmcp list --skills`), see https://gofastmcp.com/docs/servers/skills.md.
-- Optional test plugins the FastMCP repo uses: `pytest-timeout`, `pytest-xdist`, `inline-snapshot`.
-- Network-dependent check for `docs_client` (currently a manual run, not a pytest test, so `uv run pytest` stays offline).
-- TypeScript (out of scope until decided).
+## Promoted to stages (2026-11-28)
+- Brainstorm project outcomes and write stage plans: done in `phase2/outcomes.md` and `phase2/skeleton.md`, one primer per stage.
+- Local docs knowledge base strategy (OKF, repo clone, indexed llms-full.txt and so on): [stage 01](phase2/stage_01_local_docs.md).
+- CSV tools over `data/` sample datasets: [stage 02](phase2/stage_02_csv_toolkit.md).
+- Proxy / composition patterns (mounting, `fastmcp run <url>` proxying): [stage 04](phase2/stage_04_composition_proxy.md).
+- Apps / dashboards: [stage 07](phase2/stage_07_apps_dashboards.md). Human-in-the-loop (elicitation): [stage 08](phase2/stage_08_human_in_the_loop.md).
+- opencode integration with locally hosted LLMs: [stage 09](phase2/stage_09_opencode_local_llms.md).
+- Skills-over-MCP (`SkillsDirectoryProvider`, `fastmcp list --skills`): [stage 06](phase2/stage_06_skills_over_mcp.md).
+- Network-dependent check for `docs_client`: manual check list in [stage 01](phase2/stage_01_local_docs.md).
+- TypeScript: late optional [stage 10](phase2/stage_10_typescript_fastmcp.md).
+- Stretch (decision-model gate, logging, other capabilities): [stage 11](phase2/stage_11_stretch.md).
+
+## Still backlog
+- Optional test plugins the FastMCP repo uses: `pytest-timeout`, `pytest-xdist`, `inline-snapshot`. Adopt on demand (stage 05 is the likely first user).
+- Embeddings / vector search over the docs (if stage 01's plain search falls short).
+
+## New ideas (add below)

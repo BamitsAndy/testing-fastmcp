@@ -1,6 +1,6 @@
 # Reference
 
-- `llms.txt`: snapshot of https://gofastmcp.com/docs/llms.txt, fetched **2026-11-28** (598 lines). Snapshot only; the local-docs strategy is decided in Phase 2.
+- `llms.txt`: snapshot of https://gofastmcp.com/docs/llms.txt, fetched **2026-11-28** (598 lines). Snapshot only. Version-matched local docs are planned in Phase 2 [stage 01](../plans/phase2/stage_01_local_docs.md).
 
 ## Docs version mapping
 
