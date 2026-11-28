@@ -23,3 +23,9 @@ Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/
 - (Stage 03) Generator: **agentic enrichment**, where an LLM writes tool and parameter descriptions for weakly documented modules (e.g. `statistics` has no `Args:` sections). Store the results as `overrides`.
 - (Stage 03) Generator: a declarative config file (`tools.toml`) instead of Python options.
 - (Stage 02) MCP logging (`ctx.info`) is deprecated by SEP-2577. Find out what replaces it before Stage 11B (observability).
+- (Stage 04 → 09) `fastmcp-remote` (`uvx fastmcp-remote <url>`) as the stdio bridge to remote servers for opencode.
+- (Stage 04 → 05) Gateway-level visibility and renames over large proxied catalogs (`experiments/04_proxy/dev_gateway.py` is the seed).
+- (Stage 04 → 08) `ctx.elicit` only works in legacy mode, and never through a proxy to a stdio upstream. Try the modern-era `InputRequiredResult` pattern and see whether it crosses proxies.
+- (Stage 04) An `oc-gateway-remote` `.mcp.json` entry with `env: {OC_FASTMCP_GATEWAY_REMOTE: "1"}`, if a host needs the docs proxy.
+- (Stage 06) A sync script that installs MCP-served skills into `.claude/skills/` (`read_skill` + `to_directory`), because Claude Code doesn't surface MCP skills natively (confirmed in S10). `experiments/06_skills/read_skills.py --install` is the seed.
+- (Stage 06) `SkillManifestProvider` over a non-file store (SQLite).

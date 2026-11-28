@@ -8,9 +8,9 @@ Each stage has a primer, `stage_NN_<slug>.md`. To start one, open a new Claude C
 | 01 ✅ | [Local docs knowledge base](stage_01_local_docs.md) | core | — | Version-matched docs in `.cache/`, `servers/docs_local.py` | Searching local docs returns 4.2.6 pages; tests pass |
 | 02 ✅ | [CSV toolkit](stage_02_csv_toolkit.md) | core | — | `lib/csvtools.py`, `servers/csv_server.py`, `clients/csv_client.py`, `data/*.csv` | Single and workflow tools work over stdio + HTTP; tests pass |
 | 03 ✅ | [Library → MCP generator](stage_03_library_generator.md) | core | 02 | `generator/` module that turns a module's functions into tools | The generated `csvtools` server matches the hand-wired one; `statistics` works too |
-| 04 | [Composition and proxy](stage_04_composition_proxy.md) | lab | 02 | `experiments/04_proxy/`, `docs/reference/composition_proxy.md` | Mount, proxy (stdio + remote) and ClientGroup all shown working |
+| 04 ✅ | [Composition and proxy](stage_04_composition_proxy.md) | lab | 02 | `servers/gateway.py`, `experiments/04_proxy/`, `docs/reference/composition_proxy.md` | Mount, proxy (stdio + remote) and ClientGroup all shown working |
 | 05 | [Discovery at scale](stage_05_discovery_at_scale.md) | lab | 03 | `experiments/05_discovery/`, `docs/reference/discovery.md` | Tool Search and Code Mode compared on a large catalog |
-| 06 | [Skills over MCP](stage_06_skills_over_mcp.md) | lab | 02 | A skills server, `docs/reference/skills_over_mcp.md` | `fastmcp list --skills` shows the CSV skill; Claude Code use recorded |
+| 06 ✅ | [Skills over MCP](stage_06_skills_over_mcp.md) | lab | 02 | A skills server, `docs/reference/skills_over_mcp.md` | `fastmcp list --skills` shows the CSV skill; Claude Code use recorded |
 | 07 | [Apps and dashboards](stage_07_apps_dashboards.md) | lab → core | 02 | CSV table/chart app, then a dashboard | Renders in `fastmcp dev apps`; host matrix updated |
 | 08 | [Human in the loop](stage_08_human_in_the_loop.md) | lab | 02, 07 | Elicitation and Approval demos, `docs/reference/hil.md` | Accept, decline and cancel paths tested via a client handler |
 | 09 | [opencode + local LLMs](stage_09_opencode_local_llms.md) | lab | 02–08 | opencode config, LM Studio notes, builtin-tool wrappers | Core servers work in opencode with a local model |

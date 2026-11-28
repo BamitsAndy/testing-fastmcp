@@ -1,6 +1,8 @@
 # Reference
 
 - **Local, version-matched docs:** the `fastmcp-docs-local` MCP server (`src/oc_fastmcp/servers/docs_local.py`) serves the FastMCP repo's `docs/` and `examples/` at tag `v4.2.6`, from `.cache/fastmcp-docs/v4.2.6/`. Fetch with `uv run python -m oc_fastmcp.scripts.fetch_docs`. See the [stage 01 plan](../plans/phase2/stage_01_local_docs_plan.md).
+- **Findings notes:** [composition_proxy.md](composition_proxy.md) (Stage 04), [skills_over_mcp.md](skills_over_mcp.md) (Stage 06), [creation_patterns.md](creation_patterns.md) (Stage 03).
+- **Host-support matrix:** [host_support.md](host_support.md): which features work in the FastMCP Client, Claude Code and opencode.
 - `llms.txt`: snapshot of https://gofastmcp.com/docs/llms.txt, fetched **2026-11-28** (598 lines). Tracks `main`.
 
 ## Docs version mapping
@@ -24,4 +26,6 @@ The docs track FastMCP's `main` branch and may describe features newer than 4.2.
 - Tool input schemas have **`$defs` inlined**: a `list[TypedDict] | None` parameter shows its full object schema in place, with no `$ref`.
 - A plain exception raised in a tool still reaches the client as `ToolError("Error calling tool 'x': <msg>")`, but the server logs a full traceback. Raise `fastmcp.exceptions.ToolError` for expected input errors.
 - `fastmcp call` parses array/object arguments as JSON from the tool schema (`where='[{...}]'`). `fastmcp list --resources` lists static resources only, not templates.
+- Log messages reach a `log_handler` directly and through an in-process mount or proxy, but **not** through a proxy to a stdio upstream (Stage 04).
+- The stdio client forwards only a safe list of env vars, so `fastmcp list/call file.py` never passes `OC_FASTMCP_*` to the server (Stage 04).
 - Git Bash (MSYS) rewrites git arguments that start with `/`, e.g. the sparse pattern `/docs/` becomes `C:/Program Files/Git/docs/`. Run git from Python `subprocess` (as `fetch_docs` does) or set `MSYS_NO_PATHCONV=1`.

@@ -1,6 +1,6 @@
 # Stage 06: Skills over MCP
 
-**Type:** lab · **Depends on:** 02 · **Status:** not started
+**Type:** lab · **Depends on:** 02 · **Status:** done 2026-11-28 (combined with 04). Claude Code reads MCP-served skills as resources, not as skills (S10). Plan + results: [stage_04_06_composition_skills_plan.md](stage_04_06_composition_skills_plan.md). The skills server is core (`src/oc_fastmcp/servers/skills_server.py`), so the acceptance check is `uv run fastmcp list src/oc_fastmcp/servers/skills_server.py --skills`.
 
 ## Goal
 Serve agent skills (SKILL.md folders) from a FastMCP server, so any MCP host can discover and load them. Find out how this compares to installing skills locally in `.claude/skills/`.

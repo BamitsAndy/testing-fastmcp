@@ -1,6 +1,6 @@
 # Stage 04: Composition and proxy
 
-**Type:** lab · **Depends on:** 02 · **Status:** not started
+**Type:** lab · **Depends on:** 02 · **Status:** done 2026-11-28 (combined with 06). Plan + results: [stage_04_06_composition_skills_plan.md](stage_04_06_composition_skills_plan.md). The gateway became core (`src/oc_fastmcp/servers/gateway.py`), so the acceptance check is `uv run fastmcp list src/oc_fastmcp/servers/gateway.py`.
 
 ## Goal
 Learn the ways FastMCP combines servers, and when to use each one:

@@ -5,6 +5,11 @@
       "command": "uv",
       "args": ["run", "python", "-m", "oc_fastmcp.servers.docs_local"]
     },
+    "oc-gateway": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "oc_fastmcp.servers.gateway"]
+    },
     "fastmcp-docs": {
       "type": "http",
       "url": "https://gofastmcp.com/mcp"
