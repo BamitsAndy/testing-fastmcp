@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01 (local docs) and 02 (CSV toolkit) are done; next is Stage 03.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–03 (local docs, CSV toolkit, generator) are done; next is the combined 04 + 06 session or 05.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
@@ -29,6 +29,7 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 ## Layout
 - `src/oc_fastmcp/servers/`: FastMCP servers. Each module exposes a module-level `mcp = FastMCP(...)`.
 - `src/oc_fastmcp/clients/`: FastMCP clients, runnable as `uv run python -m oc_fastmcp.clients.<name>`.
+- `src/oc_fastmcp/generator/`: turns a module's functions into tools (`ModuleProvider`).
 - `src/oc_fastmcp/lib/`: plain-Python libraries used by servers. `src/oc_fastmcp/scripts/`: maintenance scripts (`python -m oc_fastmcp.scripts.<name>`).
 - `.cache/` (gitignored): fetched docs.
 - `tests/`: pytest. Test servers through the in-memory `Client(mcp)` (no network). `asyncio_mode = "auto"`, so no `@pytest.mark.asyncio`.
@@ -52,6 +53,10 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
   - Filters are JSON: `uv run fastmcp call src/oc_fastmcp/servers/csv_server.py column_stats dataset=people column=salary 'where=[{"column":"name","op":"contains","value":"an"}]'`
   - HTTP: `uv run fastmcp run src/oc_fastmcp/servers/csv_server.py --transport http --port 8765`, then `uv run fastmcp call http://127.0.0.1:8765/mcp profile_dataset dataset=people --auth none`
   - Demo client: `uv run python -m oc_fastmcp.clients.csv_client [--url http://127.0.0.1:8765/mcp]`
+- Generator (`oc_fastmcp.generator`: `ModuleProvider`, `build_server`; see `docs/reference/creation_patterns.md`):
+  - Preview a module: `uv run python -m oc_fastmcp.generator statistics [--include G] [--exclude G]`
+  - Generated servers: `csv_generated.py` (same tools as `csv_server`), `statistics_generated.py` (18 tools), `math_generated.py` (53 tools, a catalog for Stage 05)
+  - `uv run fastmcp call src/oc_fastmcp/servers/statistics_generated.py mean data='[1,2,3]'` → `2.0`
 - Windows: `fastmcp call` output garbles non-ASCII (e.g. `…`) unless `PYTHONIOENCODING=utf-8` is set.
 - `fastmcp run` ignores `if __name__ == "__main__"`.
 

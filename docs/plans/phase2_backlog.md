@@ -19,3 +19,7 @@ Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/
 - Embeddings / vector search over the docs (if stage 01's plain search falls short).
 
 ## New ideas (add below)
+- (Stage 03) Generator: wrap **class methods**, with one instance per server or per session.
+- (Stage 03) Generator: **agentic enrichment**, where an LLM writes tool and parameter descriptions for weakly documented modules (e.g. `statistics` has no `Args:` sections). Store the results as `overrides`.
+- (Stage 03) Generator: a declarative config file (`tools.toml`) instead of Python options.
+- (Stage 02) MCP logging (`ctx.info`) is deprecated by SEP-2577. Find out what replaces it before Stage 11B (observability).

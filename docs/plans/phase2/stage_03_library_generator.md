@@ -1,6 +1,6 @@
 # Stage 03: Library → MCP tool generator
 
-**Type:** core · **Depends on:** 02 · **Status:** not started
+**Type:** core · **Depends on:** 02 · **Status:** done 2026-11-28 ([plan and results](stage_03_library_generator_plan.md))
 
 ## Goal
 A reusable function or CLI that takes a Python module (or a subset of it) and produces a FastMCP server whose tools are that module's functions. Names, descriptions and parameter schemas come from signatures, type hints and docstrings.
