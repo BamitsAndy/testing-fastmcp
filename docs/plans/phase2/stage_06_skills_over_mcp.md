@@ -42,4 +42,6 @@ Serve agent skills (SKILL.md folders) from a FastMCP server, so any MCP host can
 Publishing skills to the `npx skills` registry.
 
 ## Kickoff prompt
+Can be combined with Stage 04. See "Combined session: 04 + 06" in [skeleton.md](skeleton.md).
+
 > Plan Stage 06 (skills over MCP lab) from `docs/plans/phase2/stage_06_skills_over_mcp.md`. Read `fastmcp/skills/` in 4.2.6 (not the deprecated `server/providers/skills`) and the skills docs page, then plan experiments 1–6 with tests and the findings note. Save the plan as `docs/plans/phase2/stage_06_skills_over_mcp_plan.md`.

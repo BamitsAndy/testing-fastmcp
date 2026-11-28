@@ -49,4 +49,6 @@ Learn the ways FastMCP combines servers, and when to use each one:
 Auth on proxies. Production gateway concerns.
 
 ## Kickoff prompt
+Can be combined with Stage 06. See "Combined session: 04 + 06" in [skeleton.md](skeleton.md).
+
 > Plan Stage 04 (composition & proxy lab) from `docs/plans/phase2/stage_04_composition_proxy.md`. Check the `mount`, `create_proxy` and `ClientGroup` signatures in the installed 4.2.6 source, then plan experiments 1–5, with offline tests where possible and a findings note. Save the plan as `docs/plans/phase2/stage_04_composition_proxy_plan.md`.

@@ -26,9 +26,16 @@ Each stage has a primer, `stage_NN_<slug>.md`. To start one, open a new Claude C
          └─ 07 apps ── 08 HIL ───────┘
 11 stretch: any time after its prerequisites (the decision gate needs 05 + 09's LM Studio setup)
 ```
-Suggested order: **01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 09 → (10) → 11**.
+Suggested order: **01 → 02 → 03 → 04+06 → 05 → 07 → 08 → 09 → (10) → 11**.
 - 01 and 02 are independent, so they can run in parallel sessions.
 - 04, 06 and 07 only need 02, so they can be reordered to suit your interest.
+- 04 and 06 can run as one combined session: both need only 02, both are thin labs over built-ins, and 06's "CSV server + skill" experiment is a mount. Use the combined kickoff prompt below. The plan is saved as `stage_04_06_composition_skills_plan.md`.
+
+### Combined session: 04 + 06
+Each stage is still ticked on its own in the table above.
+
+Kickoff prompt:
+> Plan Stages 04 (composition & proxy) and 06 (skills over MCP) together, from `docs/plans/phase2/stage_04_composition_proxy.md` and `stage_06_skills_over_mcp.md`. Check the `mount`, `create_proxy` and `ClientGroup` signatures and `fastmcp/skills/` (not the deprecated `server/providers/skills`) in the installed 4.2.6 source. Plan 04's experiments 1–5 and 06's experiments 1–6 as one sequence, with a shared gateway that mounts hello, csv and the skills server. Create `docs/reference/host_support.md`, write both findings notes, and add offline tests where possible. Save the plan as `docs/plans/phase2/stage_04_06_composition_skills_plan.md`.
 
 ## Shared conventions
 - **Core code:**
