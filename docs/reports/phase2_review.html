@@ -1,0 +1,620 @@
+<title>oc_fastmcp Phase 2 Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a single reading column (max 1080px) under a sticky section nav; tables scroll in their own boxes; cards in auto-fill grids. */
+:root {
+  --bg: #f5f7f8;
+  --surface: #ffffff;
+  --surface-2: #eef2f4;
+  --fg: #16212a;
+  --muted: #55636e;
+  --line: #d5dde2;
+  --accent: #0d6b73;
+  --accent-soft: #d8eef0;
+  --ok: #1d7a43;   --ok-bg: #dcf2e4;
+  --warn: #9a5b00; --warn-bg: #fbeccd;
+  --bad: #b3261e;  --bad-bg: #fadad7;
+  --idle: #5b6770; --idle-bg: #e3e8eb;
+  --code-bg: #eaf0f2;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f161b; --surface: #151f26; --surface-2: #1b2730; --fg: #e3eaee; --muted: #9aa9b3;
+    --line: #2a3843; --accent: #4fc3c9; --accent-soft: #163a3e;
+    --ok: #6fd49a; --ok-bg: #173826; --warn: #f0b85a; --warn-bg: #3d2d12;
+    --bad: #f08a80; --bad-bg: #42201d; --idle: #a3b0b8; --idle-bg: #26323a; --code-bg: #1a252d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f161b; --surface: #151f26; --surface-2: #1b2730; --fg: #e3eaee; --muted: #9aa9b3;
+  --line: #2a3843; --accent: #4fc3c9; --accent-soft: #163a3e;
+  --ok: #6fd49a; --ok-bg: #173826; --warn: #f0b85a; --warn-bg: #3d2d12;
+  --bad: #f08a80; --bad-bg: #42201d; --idle: #a3b0b8; --idle-bg: #26323a; --code-bg: #1a252d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 26px; font-weight: 600; }
+h3 { font-size: 18px; font-weight: 600; }
+p { margin: 0; max-width: 68ch; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { margin: 0; background: var(--code-bg); border-radius: 6px; padding: 10px 12px; overflow-x: auto; font-family: var(--f-mono); font-size: 12.5px; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* header + nav */
+header.top { background: var(--surface); border-bottom: 1px solid var(--line); }
+header.top .wrap { padding-block: 28px 22px; display: grid; gap: 10px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.lede { color: var(--muted); }
+nav.sections { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+nav.sections .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 8px; scrollbar-width: thin; }
+nav.sections a { flex: none; text-decoration: none; color: var(--muted); font-size: 13.5px; font-weight: 500; padding: 5px 10px; border-radius: 6px; }
+nav.sections a:hover, nav.sections a.on { color: var(--accent); background: var(--accent-soft); }
+
+main section { padding-block: 40px 8px; display: grid; gap: 18px; scroll-margin-top: 56px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-num { font-family: var(--f-mono); font-size: 12px; color: var(--accent); letter-spacing: 0.06em; }
+
+/* status tiles */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; display: grid; gap: 2px; }
+.tile .v { font-family: var(--f-display); font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tile .k { font-size: 13px; color: var(--muted); }
+
+.findings { display: grid; gap: 10px; counter-reset: f; padding: 0; margin: 0; list-style: none; }
+.findings li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.findings li::before { counter-increment: f; content: counter(f); font-family: var(--f-mono); font-size: 12px; font-weight: 500; color: var(--accent); background: var(--accent-soft); border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; margin-top: 1px; }
+
+/* pills */
+.pill { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.p-ok { color: var(--ok); background: var(--ok-bg); }
+.p-warn { color: var(--warn); background: var(--warn-bg); }
+.p-bad { color: var(--bad); background: var(--bad-bg); }
+.p-idle { color: var(--idle); background: var(--idle-bg); }
+.p-acc { color: var(--accent); background: var(--accent-soft); }
+
+/* stage track */
+.track { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; align-content: start; }
+.stage.done { border-left: 4px solid var(--ok); }
+.stage.next { border-left: 4px solid var(--warn); }
+.stage.later { border-left: 4px solid var(--idle); }
+.stage .n { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.stage .t { font-weight: 600; font-size: 14px; line-height: 1.3; }
+.stage .d { font-size: 12px; color: var(--muted); }
+.flow { font-family: var(--f-mono); font-size: 12.5px; }
+
+/* component cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.card-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; justify-content: space-between; }
+.card-h .st { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.card p { font-size: 14px; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; font-size: 13px; }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; min-width: 0; }
+
+/* tables */
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; background: var(--surface-2); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td.nowrap { white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+
+/* assessment */
+.topic { display: grid; gap: 10px; }
+.verdict { background: var(--accent-soft); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+.verdict b { color: var(--accent); }
+
+/* toolkit filter */
+.filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.filters button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.filters .count { font-size: 13px; color: var(--muted); margin-left: 6px; }
+tr.grp td { background: var(--surface-2); font-family: var(--f-display); font-weight: 600; font-size: 13.5px; }
+
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+ul.plain, ol.plain { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.gaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+.gap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; font-size: 14px; min-width: 0; }
+.gap b { font-family: var(--f-display); font-size: 15px; }
+.core-list { display: flex; flex-wrap: wrap; gap: 6px; }
+footer { color: var(--muted); font-size: 13px; }
+footer .wrap { padding-block: 40px 48px; display: grid; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (max-width: 480px) { .cards { grid-template-columns: 1fr; } h2 { font-size: 22px; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">oc_fastmcp · reviewed 2026-11-28 · commit d47d5b2 · fastmcp 4.2.6</div>
+    <h1>Phase 2 review</h1>
+    <p class="lede">What's built, how to drive each piece, which approach to use when, what's left in the staged plan, and which artefacts belong in a rapid-FastMCP development toolkit. The canonical copy is <code>docs/reports/2026-11-28_phase2_review.md</code> in the repo. This page is the visual version.</p>
+  </div>
+</header>
+
+<nav class="sections" aria-label="Sections">
+  <div class="wrap">
+    <a href="#summary">Summary</a>
+    <a href="#components">Components</a>
+    <a href="#assessment">Assessment</a>
+    <a href="#remaining">Remaining work</a>
+    <a href="#futures">Futures</a>
+    <a href="#toolkit">Toolkit candidates</a>
+    <a href="#gaps">Gaps</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1 SUMMARY -->
+<section id="summary">
+  <div class="sec-head"><div class="sec-num">01</div><h2>Summary</h2></div>
+  <div class="tiles">
+    <div class="tile"><span class="v">8 / 11</span><span class="k">Phase 2 stages done (09 next)</span></div>
+    <div class="tile"><span class="v">297</span><span class="k">tests passing offline, ~35 s</span></div>
+    <div class="tile"><span class="v">10</span><span class="k">core servers in <code>src/</code></span></div>
+    <div class="tile"><span class="v">5</span><span class="k">labs, each with a findings note</span></div>
+    <div class="tile"><span class="v">0</span><span class="k">opencode cells verified</span></div>
+  </div>
+  <h3>Headline findings</h3>
+  <ol class="findings">
+    <li><span><b>Claude Code negotiates the 2026-07-28 protocol</b>, so <code>ctx.elicit()</code> doesn't work there. Human-in-the-loop has to use the guard pattern (<code>InputRequiredResult</code>). The lab's <code>ask()</code> covers both eras.</span></li>
+    <li><span><b>Claude Code doesn't treat MCP-served skills as skills.</b> It reads them as resources. Server <code>instructions</code> pointing at <code>skill://…</code> are the practical way to steer it.</span></li>
+    <li><span><b>Apps don't render in Claude Code</b>, and the model receives the whole UI JSON (~41 K chars, ~10 K tokens for the dashboard) instead of the text summary.</span></li>
+    <li><span><b>Code Mode keeps cost flat on big catalogs:</b> 3 round trips per task, and the listing is ~24× smaller than plain listing on 84 tools. Plain listing still wins at ≲20 tools.</span></li>
+    <li><span><b>Everything is Claude Code + FastMCP Client, on Windows.</b> The opencode column of the host matrix is still empty.</span></li>
+  </ol>
+
+  <h3>Stage track</h3>
+  <div class="track">
+    <div class="stage done"><span class="n">P1</span><span class="t">Scaffold, skills, docs MCP</span><span class="d"><span class="pill p-ok">done</span></span></div>
+    <div class="stage done"><span class="n">01 · core</span><span class="t">Local docs</span><span class="d"><span class="pill p-ok">done</span></span></div>
+    <div class="stage done"><span class="n">02 · core</span><span class="t">CSV toolkit</span><span class="d"><span class="pill p-ok">done</span></span></div>
+    <div class="stage done"><span class="n">03 · core</span><span class="t">Library → MCP generator</span><span class="d"><span class="pill p-ok">done</span> needs 02</span></div>
+    <div class="stage done"><span class="n">04 · lab</span><span class="t">Composition &amp; proxy</span><span class="d"><span class="pill p-ok">done</span> needs 02</span></div>
+    <div class="stage done"><span class="n">05 · lab</span><span class="t">Discovery at scale</span><span class="d"><span class="pill p-ok">done</span> needs 03</span></div>
+    <div class="stage done"><span class="n">06 · lab</span><span class="t">Skills over MCP</span><span class="d"><span class="pill p-ok">done</span> needs 02</span></div>
+    <div class="stage done"><span class="n">07 · lab→core</span><span class="t">Apps &amp; dashboards</span><span class="d"><span class="pill p-ok">done</span> Desktop check deferred</span></div>
+    <div class="stage done"><span class="n">08 · lab</span><span class="t">Human in the loop</span><span class="d"><span class="pill p-warn">done*</span> interactive check pending</span></div>
+    <div class="stage next"><span class="n">09 · lab</span><span class="t">opencode + local LLMs</span><span class="d"><span class="pill p-warn">next</span> re-checks 02–08</span></div>
+    <div class="stage later"><span class="n">10 · optional</span><span class="t">TypeScript FastMCP</span><span class="d"><span class="pill p-idle">decide after 09</span></span></div>
+    <div class="stage later"><span class="n">11 · stretch</span><span class="t">Gate model, observability, extras</span><span class="d"><span class="pill p-idle">pick one per session</span></span></div>
+  </div>
+  <pre class="flow" aria-label="Stage dependencies"><code>01 docs ─────────────┐ (helps every stage)
+02 csv ──┬─ 03 gen ── 05 discovery ──┐
+         ├─ 04 proxy ────────────────┤
+         ├─ 06 skills ───────────────┼─ 09 opencode ── 10 TS (optional)
+         └─ 07 apps ── 08 HIL ───────┘
+11 stretch: after its prerequisites (the decision gate needs 05 + 09's LM Studio setup)</code></pre>
+</section>
+
+<!-- 2 COMPONENTS -->
+<section id="components">
+  <div class="sec-head"><div class="sec-num">02</div><h2>Delivered components and how to use them</h2>
+    <p class="lede">Commands run from the repo root, and each one shown was re-run for this review. Set <code>PYTHONIOENCODING=utf-8</code> on Windows when output has non-ASCII.</p></div>
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-h"><h3>Foundation</h3><span class="st">Phase 1 · <span class="pill p-acc">core</span></span></div>
+      <p>The uv project (Python 3.13, exact pin <code>fastmcp[apps,code-mode]==4.2.6</code>), the <code>hello</code> smoke server, the remote docs client, the upstream skills <code>fastmcp-server</code> and <code>fastmcp-client-cli</code>, the remote <code>fastmcp-docs</code> MCP, and the CLAUDE.md rules.</p>
+<pre><code>uv sync &amp;&amp; uv run pytest &amp;&amp; uv run ruff check .
+uv run fastmcp call src/oc_fastmcp/servers/hello.py add a=2 b=3
+uv run python -m oc_fastmcp.clients.docs_client "query"</code></pre>
+      <dl class="meta"><dt>Where</dt><dd><code>pyproject.toml</code>, <code>servers/hello.py</code>, <code>.claude/skills/</code>, <code>.mcp.json</code></dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Local version-matched docs</h3><span class="st">01 · <span class="pill p-acc">core</span></span></div>
+      <p>Sparse clone at tag <code>v4.2.6</code> (390 pages + 165 examples), MDX cleaned, own BM25 index, served as <code>fastmcp-docs-local</code>: <code>search_docs</code>, <code>read_page</code>, <code>list_sections</code>, <code>docs_version</code>, <code>docs://{path*}</code>.</p>
+<pre><code>uv run python -m oc_fastmcp.scripts.fetch_docs [VERSION] [--force]
+uv run fastmcp call src/oc_fastmcp/servers/docs_local.py \
+  search_docs query="tool transformation"
+uv run fastmcp call src/oc_fastmcp/servers/docs_local.py read_page path=servers/skills</code></pre>
+      <dl class="meta"><dt>Where</dt><dd><code>scripts/fetch_docs.py</code>, <code>lib/docs_index.py</code>, <code>servers/docs_local.py</code></dd><dt>In CC</dt><dd>First in the CLAUDE.md lookup order. API pages are opt-in (<code>include_api</code>)</dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>CSV toolkit</h3><span class="st">02 · <span class="pill p-acc">core</span></span></div>
+      <p>A plain library, plus a server with 8 single tools (<code>count</code>, <code>filter_rows</code>, <code>column_stats</code>…), 3 workflow tools (<code>profile_dataset</code>, <code>find_and_summarise</code>, <code>compare_groups</code>), resources, templates and a prompt. Seeded <code>people</code> (200) and <code>sales</code> (1000) data.</p>
+<pre><code>uv run fastmcp call src/oc_fastmcp/servers/csv_server.py profile_dataset dataset=people
+uv run fastmcp call src/oc_fastmcp/servers/csv_server.py column_stats \
+  dataset=people column=salary \
+  'where=[{"column":"name","op":"contains","value":"an"}]'
+uv run python -m oc_fastmcp.clients.csv_client [--url http://127.0.0.1:8765/mcp]</code></pre>
+      <dl class="meta"><dt>Where</dt><dd><code>lib/csvtools.py</code>, <code>servers/csv_server.py</code>, <code>data/</code></dd><dt>Note</dt><dd><code>OC_FASTMCP_DATA_DIR</code> needs MCP-config <code>env</code> or HTTP</dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Library → MCP generator</h3><span class="st">03 · <span class="pill p-acc">core</span></span></div>
+      <p><code>ModuleProvider</code> turns a module's functions into tools. It builds signatures for untyped and positional-only code, maps result types and errors, and skips what it can't type safely. The generated CSV server matches the hand-wired one exactly.</p>
+<pre><code>uv run python -m oc_fastmcp.generator statistics [--include G] [--exclude G]
+uv run fastmcp call src/oc_fastmcp/servers/statistics_generated.py \
+  mean data='[1,2,3]'          # -> 2.0</code></pre>
+      <dl class="meta"><dt>Where</dt><dd><code>generator/</code>, <code>csv_generated</code>, <code>statistics_generated</code> (18), <code>math_generated</code> (53)</dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Gateway &amp; proxies</h3><span class="st">04 · <span class="pill p-acc">core</span> + <span class="pill p-idle">lab</span></span></div>
+      <p><code>gateway</code> mounts hello (<code>hello_*</code>), csv (<code>csv_*</code>) and skills (no namespace), and optionally a remote docs proxy. The labs cover stdio, remote and CLI proxies and <code>ClientGroup</code>.</p>
+<pre><code>uv run fastmcp list src/oc_fastmcp/servers/gateway.py --skills
+uv run fastmcp call src/oc_fastmcp/servers/gateway.py csv_count dataset=people
+uv run python experiments/04_proxy/stdio_proxy.py
+uv run python experiments/04_proxy/client_group.py</code></pre>
+      <dl class="meta"><dt>In CC</dt><dd><code>oc-gateway</code> → <code>mcp__oc-gateway__csv_*</code></dd><dt>Notes</dt><dd><code>composition_proxy.md</code></dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Discovery modes</h3><span class="st">05 · <span class="pill p-acc">core</span> + <span class="pill p-idle">lab</span></span></div>
+      <p>The gateway switch <code>discovery=plain|bm25|regex|code</code>, an 84-tool catalog, a context-cost benchmark, the Code Mode sandbox limits, and visibility by tag.</p>
+<pre><code>OC_FASTMCP_GATEWAY_DISCOVERY=code   # .mcp.json entry oc-gateway-code
+uv run python experiments/05_discovery/benchmark.py [--json]
+uv run python experiments/05_discovery/code_mode_demo.py
+uv run python experiments/05_discovery/visibility_server.py --check</code></pre>
+      <dl class="meta"><dt>In CC</dt><dd><code>oc-gateway-code</code>: only <code>search</code>, <code>get_schema</code>, <code>execute</code></dd><dt>Notes</dt><dd><code>discovery.md</code></dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Skills server</h3><span class="st">06 · <span class="pill p-acc">core</span> + <span class="pill p-idle">lab</span></span></div>
+      <p>Serves <code>csv-analysis</code> (a static folder) and <code>csv-datasets</code> (rebuilt from the data folder on every request) through the Skills extension and as <code>skill://</code> resources.</p>
+<pre><code>uv run fastmcp list src/oc_fastmcp/servers/skills_server.py --skills
+OC_FASTMCP_SKILLS_RELOAD=1 uv run fastmcp run \
+  src/oc_fastmcp/servers/skills_server.py --transport http --port 8765
+uv run python experiments/06_skills/read_skills.py --install .claude/skills</code></pre>
+      <dl class="meta"><dt>In CC</dt><dd><code>@oc-gateway:skill://csv-analysis/SKILL.md</code>, or the gateway instructions</dd><dt>Notes</dt><dd><code>skills_over_mcp.md</code></dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>CSV dashboard &amp; Apps lab</h3><span class="st">07 · <span class="pill p-acc">core</span> + <span class="pill p-idle">lab</span></span></div>
+      <p>A <code>FastMCPApp</code> with a tab per dataset: KPIs, pickers → the app-only <code>dashboard_view</code>, a chart and a table. Labs: table, chart, custom HTML, GenerativeUI, a host probe, and a headless-Chrome screenshot harness.</p>
+<pre><code>uv run fastmcp dev apps src/oc_fastmcp/servers/csv_dashboard.py --no-reload
+uv run python experiments/07_apps/host_check.py
+experiments/07_apps/screenshot/devshot.sh SERVER LAUNCH_JSON OUT.png [WAIT] [STEPS]</code></pre>
+      <dl class="meta"><dt>In CC</dt><dd><code>oc-csv-dashboard</code> connects but doesn't render</dd><dt>Notes</dt><dd><code>apps.md</code> (gotchas A–I)</dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Human-in-the-loop kit</h3><span class="st">08 · <span class="pill p-idle">lab</span></span></div>
+      <p><code>ask()</code> for both eras, guarded CSV writes (fail closed, stale check, never touch <code>data/</code>), an elicitation server, app cards, <code>ConfirmGate</code> with a <code>decide</code> seam, <code>ScriptedHandler</code>, probes P1–P7.</p>
+<pre><code>uv run python experiments/08_hil/hil_seed.py --reset
+uv run python experiments/08_hil/hil_client.py      # all outcomes, both eras
+printf 'true\n' | uv run fastmcp call http://127.0.0.1:8765/mcp \
+  delete_rows dataset=people 'where=[...]' --auth none
+claude --strict-mcp-config --mcp-config experiments/08_hil/claude_hil.json</code></pre>
+      <dl class="meta"><dt>Tests</dt><dd>76, handler-driven, both eras</dd><dt>Notes</dt><dd><code>hil.md</code></dd></dl>
+    </article>
+
+    <article class="card">
+      <div class="card-h"><h3>Process artefacts</h3><span class="st">all stages</span></div>
+      <p>Outcomes → skeleton → primer with a kickoff prompt → deep plan → findings note. Plus the stage-exit checklist, the host-support matrix (22 dated notes), backlog discipline, and pin tests that fail once an upstream bug is fixed.</p>
+      <dl class="meta"><dt>Where</dt><dd><code>docs/plans/phase2/</code>, <code>docs/reference/host_support.md</code>, <code>docs/plans/phase2_backlog.md</code></dd></dl>
+    </article>
+  </div>
+</section>
+
+<!-- 3 ASSESSMENT -->
+<section id="assessment">
+  <div class="sec-head"><div class="sec-num">03</div><h2>Assessment: which approach when</h2>
+    <p class="lede">Opinions, grounded in what was measured in this repo.</p></div>
+
+  <div class="topic">
+    <h3>Knowledge retrieval for a library's docs</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Method</th><th>Strength</th><th>Weakness</th><th>Use when</th></tr></thead>
+      <tbody>
+        <tr><td><b>Version-matched local docs MCP</b></td><td>Exact version, offline, ranked search + full page read, examples too</td><td>Refetch per version bump; BM25 misses synonyms</td><td><b>Default</b> for a pinned, fast-moving dependency</td></tr>
+        <tr><td>Remote vendor docs MCP</td><td>Zero setup, always current</td><td>Tracks <code>main</code>, which may describe features you don't have</td><td>"What's new", or the local docs have no answer</td></tr>
+        <tr><td><code>.md</code> fetch / <code>llms.txt</code></td><td>No server needed</td><td>Manual navigation; tracks <code>main</code></td><td>Ad hoc lookups; hosts without MCP</td></tr>
+        <tr><td>Grep the installed source</td><td>The ground truth for behaviour</td><td>No prose or rationale</td><td>Docs and behaviour disagree; private details</td></tr>
+        <tr><td>Embeddings</td><td>Semantic recall</td><td>Model dependency, index upkeep</td><td>Only if BM25 falls short (it hasn't yet)</td></tr>
+      </tbody></table></div>
+    <div class="verdict"><b>Verdict:</b> worth it whenever the docs move faster than your pin (<code>main</code> had rewritten <code>servers/skills</code> within 14 commits). The sparse-clone → clean → BM25 → search + read pattern generalises to any library whose docs live in its repo. It's the strongest toolkit candidate.</div>
+  </div>
+
+  <div class="topic">
+    <h3>Delivering guidance: skills, instructions, prompts</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Method</th><th>Dynamic</th><th>In Claude Code</th><th>Use when</th></tr></thead>
+      <tbody>
+        <tr><td>Installed skill <code>.claude/skills/</code></td><td><span class="pill p-idle">no, drifts</span></td><td><span class="pill p-ok">auto-listed</span></td><td>Guidance you want used by default in this host</td></tr>
+        <tr><td><b>MCP-served skill</b></td><td><span class="pill p-ok">yes</span></td><td><span class="pill p-warn">resource only</span></td><td>One source of truth, generated content, several hosts</td></tr>
+        <tr><td>Server <code>instructions</code></td><td>per start</td><td><span class="pill p-ok">shown to the model</span></td><td><b>Always:</b> a 1–3 line pointer to the skill</td></tr>
+        <tr><td>Tool descriptions</td><td>per start</td><td><span class="pill p-ok">yes</span></td><td>One tool's contract. Keep workflows out of them</td></tr>
+        <tr><td>MCP prompts</td><td>templated</td><td><span class="pill p-idle">untested</span></td><td>User-started recipes</td></tr>
+        <tr><td>CLAUDE.md / memory</td><td>no</td><td><span class="pill p-ok">yes</span></td><td>Project rules, toolchain, run commands</td></tr>
+      </tbody></table></div>
+    <div class="verdict"><b>Verdict:</b> combine MCP-served skills (the source of truth, dynamic data) with server <code>instructions</code> that point at them, and install them locally (<code>read_skills.py --install</code>) when you want them used automatically. MCP skills travel with the server, but discovery doesn't make a host load them.</div>
+  </div>
+
+  <div class="two">
+    <div class="box"><h3>Resources vs tools</h3><p>Resources suit addressable, cacheable content, and Claude Code reads them. But it doesn't list resource <em>templates</em>, and tools-only hosts can't read resources at all. Use <b>tools for anything the model must find for itself</b>, resources for content you point it to. <code>ResourcesAsTools</code> bridges tools-only hosts.</p></div>
+    <div class="box"><h3>Workflow vs single tools</h3><p>Workflow tools (<code>profile_dataset</code>) give the best results with a plain listing and weaker models: one call, the right shape. Single tools are the building blocks for Code Mode. <b>Ship both</b>, and say which is which in the server's skill.</p></div>
+  </div>
+
+  <div class="topic">
+    <h3>Tool creation and composition</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Pattern</th><th>Use when</th><th>Avoid / watch out</th></tr></thead>
+      <tbody>
+        <tr><td>Hand-wired <code>@mcp.tool</code></td><td>A small curated surface; workflow tools; anything needing <code>ctx</code></td><td>Wrapping 50 functions by hand</td></tr>
+        <tr><td><b>Generated</b> <code>ModuleProvider</code></td><td>A typed library or whole module; big catalogs</td><td>Untyped code without a hint map; needs <code>ctx</code></td></tr>
+        <tr><td>Transformed <code>ToolTransform</code></td><td>Renaming, hiding args, rewording someone else's tools</td><td>Adding behaviour</td></tr>
+        <tr><td><b>Mount</b></td><td>Composing your own servers into one host entry</td><td>Namespaces rewrite resource and skill URIs</td></tr>
+        <tr><td>Proxy</td><td>Wrapping another process or URL; curating</td><td>Logs and push elicitation don't cross a stdio upstream; a dead upstream is silent by default</td></tr>
+        <tr><td>ClientGroup</td><td>A script or agent over several servers, no server needed</td><td>Routes tools only; can't declare extensions from config</td></tr>
+      </tbody></table></div>
+    <div class="verdict"><b>Verdict:</b> a mounted gateway is the right default for local development. It's one <code>.mcp.json</code> entry, and discovery modes and gates apply in one place. Proxy only what you don't own.</div>
+  </div>
+
+  <div class="topic">
+    <h3>Tool discovery at scale</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Mode (84 tools)</th><th class="num">Listed</th><th class="num">Listing ~tokens</th><th class="num">T3 total ~tokens</th><th class="num">T3 round trips</th></tr></thead>
+      <tbody>
+        <tr><td>plain</td><td class="num">84</td><td class="num">14,275</td><td class="num">14,985</td><td class="num">2</td></tr>
+        <tr><td>bm25</td><td class="num">2</td><td class="num">300</td><td class="num">5,118</td><td class="num">4</td></tr>
+        <tr><td>regex</td><td class="num">2</td><td class="num">339</td><td class="num">2,101</td><td class="num">4</td></tr>
+        <tr><td><b>code</b></td><td class="num">3</td><td class="num">590</td><td class="num">1,390</td><td class="num">3</td></tr>
+      </tbody></table></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Situation</th><th>Mode</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Frontier model, ≲20 tools</td><td><span class="pill p-acc">plain</span></td><td>~5 K tokens up front is affordable; no extra round trips</td></tr>
+        <tr><td>Frontier model, 50+ tools</td><td><span class="pill p-acc">code</span> or bm25</td><td>Flat 3 round trips; bulky data stays in the sandbox</td></tr>
+        <tr><td>Small local model</td><td><span class="pill p-acc">bm25</span> first</td><td>The simplest protocol. Code Mode needs correct async Python (untested, 09)</td></tr>
+        <tr><td>Risky tools</td><td>Separate server</td><td>Session unlock leaks or raises without auth</td></tr>
+      </tbody></table></div>
+    <div class="verdict"><b>Quick win:</b> BM25 search returns full schemas (~8 K chars per search), while Code Mode's <code>search</code> defaults to brief names + descriptions. A slimmer BM25 serializer is the cheapest improvement available.</div>
+  </div>
+
+  <div class="topic">
+    <h3>UI and human in the loop</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Approach</th><th>Enforced</th><th>Claude Code</th><th>Use when</th></tr></thead>
+      <tbody>
+        <tr><td>Prefab Apps / custom HTML</td><td>n/a</td><td><span class="pill p-bad">no render, ~10 K tokens</span></td><td>Rendering hosts only (Desktop / claude.ai untested)</td></tr>
+        <tr><td>Structured output + text summary</td><td>n/a</td><td><span class="pill p-ok">yes</span></td><td>The default for data tools</td></tr>
+        <tr><td>Host-native rendering (an artifact or HTML file)</td><td>n/a</td><td><span class="pill p-ok">yes</span></td><td>The agent builds the page from structured data</td></tr>
+        <tr><td>Host permission prompt</td><td><span class="pill p-ok">host</span></td><td><span class="pill p-ok">yes</span></td><td>Coarse "may this tool run", for free</td></tr>
+        <tr><td><b>Elicitation guard pattern</b> <code>ask()</code></td><td><span class="pill p-ok">server</span></td><td><span class="pill p-warn">protocol ✅, UI check pending</span></td><td>Argument-level confirmation, choices, missing input</td></tr>
+        <tr><td><code>ConfirmGate</code> middleware</td><td><span class="pill p-ok">server</span></td><td><span class="pill p-ok">yes</span></td><td>One policy over many tools; the decision-model seam</td></tr>
+        <tr><td>Stock Approval / Choice cards</td><td><span class="pill p-bad">advisory</span></td><td><span class="pill p-bad">not rendered</span></td><td>Never as a safeguard</td></tr>
+      </tbody></table></div>
+    <div class="verdict"><b>Verdict:</b> Apps are promising but host-limited. Hosts don't advertise <code>io.modelcontextprotocol/ui</code>, so a server can't tell whether to send UI; ship a lean payload or a <code>text_only</code> switch. For HIL, <code>ConfirmGate</code> overlaps with Claude Code's own prompt, but adds argument-aware decisions, a stale check and a dry run. Always fail closed.</div>
+  </div>
+
+  <div class="topic">
+    <h3>Testing and verification</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Method</th><th>Proves</th><th>Cost</th></tr></thead>
+      <tbody>
+        <tr><td>In-memory <code>Client(mcp)</code></td><td>Schemas, results, errors, both eras</td><td>ms, offline: the backbone</td></tr>
+        <tr><td><code>fastmcp list</code> / <code>call</code></td><td>Real transport, the CLI view</td><td>Seconds; no project env vars over stdio</td></tr>
+        <tr><td>Headless <code>claude -p --strict-mcp-config</code></td><td>What the real host lists, negotiates, hands the model</td><td>~$0.01–0.08 a run; answers elicitation with cancel</td></tr>
+        <tr><td><code>devshot.sh</code> headless Chrome</td><td>Apps render and clicks round-trip</td><td>Network on the first run</td></tr>
+        <tr><td>Scripted benchmark</td><td>Context cost per mode</td><td>Not model success</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- 4 REMAINING -->
+<section id="remaining">
+  <div class="sec-head"><div class="sec-num">04</div><h2>Remaining work, as staged</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Open check from a finished stage</th><th>Where</th><th>Effort</th></tr></thead>
+    <tbody>
+      <tr><td>08: interactive Claude Code elicitation (accept / decline / cancel / form / choice; 200 → 172 → 172 → 172 → 173)</td><td><code>hil.md</code></td><td class="nowrap">10 min, you</td></tr>
+      <tr><td>07: Claude Desktop render of the dashboard and cards (stretch)</td><td>backlog</td><td class="nowrap">30 min</td></tr>
+      <tr><td>01: check 5. Effectively done: <code>fastmcp-docs-local</code> answered in this session</td><td>stage 01 plan</td><td class="nowrap">update note</td></tr>
+      <tr><td>Doc hygiene: <code>skeleton.md</code> row 07 isn't ticked</td><td><code>skeleton.md</code></td><td class="nowrap">1 line</td></tr>
+    </tbody></table></div>
+
+  <div class="two">
+    <div class="box">
+      <div class="card-h"><h3>Stage 09 · opencode + local LLMs</h3><span class="pill p-warn">next</span></div>
+      <ol class="plain">
+        <li>Bring-up: LM Studio with 2–3 tool-calling models, opencode pointed at it, hello over stdio, then HTTP.</li>
+        <li>Core servers on the Stage 05 task list, recording <b>success per model</b>.</li>
+        <li>Re-check labs 04–08: gateway, BM25 vs Code Mode, <code>skill://</code> vs <code>ResourcesAsTools</code>, the Apps fallback, the elicitation era.</li>
+        <li><code>fs_tools</code> wrappers jailed to a root, with guarded writes.</li>
+        <li>Optional: sampling from LM Studio.</li>
+      </ol>
+      <p class="lede">Open: models/VRAM, project-local config, Windows stdio quoting. Exit: no "untested" opencode cells for 02–08.</p>
+    </div>
+    <div class="box">
+      <div class="card-h"><h3>Stage 10 · TypeScript</h3><span class="pill p-idle">optional</span></div>
+      <p>A <code>ts/</code> sub-project; port <code>count</code> + <code>search_by_name</code>; check it from the Python client and opencode. First choose TS FastMCP (a separate project) or the official SDK.</p>
+      <div class="card-h"><h3>Stage 11 · stretch</h3><span class="pill p-idle">pick one</span></div>
+      <ul class="plain">
+        <li><b>A. Decision-model gate:</b> a local model in <code>ConfirmGate(decide=...)</code>; measure latency and false allow/deny rates.</li>
+        <li><b>B. Observability:</b> middleware, OTel, a JSONL call log. First find what replaces the deprecated <code>ctx.info</code>.</li>
+        <li><b>C. Extras:</b> tasks, sessions, limits, <code>fastmcp.json</code>, auth, fingerprinting.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Backlog theme</th><th>Items</th></tr></thead>
+    <tbody>
+      <tr><td>Generator</td><td>Class methods; LLM-written descriptions as <code>overrides</code>; a <code>tools.toml</code> config</td></tr>
+      <tr><td>Discovery</td><td>Slim BM25 serializer; real-model success rates; auth-scoped visibility</td></tr>
+      <tr><td>Skills</td><td>Sync MCP skills → <code>.claude/skills/</code>; manifest provider over SQLite</td></tr>
+      <tr><td>Composition</td><td><code>fastmcp-remote</code> bridge for opencode; an <code>oc-gateway-remote</code> entry</td></tr>
+      <tr><td>Apps</td><td>Lean payload / <code>text_only</code>; a filter builder; generative UI with a real model</td></tr>
+      <tr><td>HIL</td><td>Elicitation in opencode; <code>fastmcp call</code> doesn't list choices; public row-matching helper</td></tr>
+      <tr><td>Upstream (not yet filed)</td><td><code>ToolResult(PrefabApp)</code> loses the app name; <code>CallTool(result_key=)</code> dropped; stock <code>FormInput</code> submits <code>{}</code></td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 5 FUTURES -->
+<section id="futures">
+  <div class="sec-head"><div class="sec-num">05</div><h2>Futures</h2></div>
+  <div class="two">
+    <div class="box">
+      <h3>Where it goes next</h3>
+      <ul class="plain">
+        <li><b>Host coverage beyond Claude Code.</b> Stage 09 is the first real test of the original idea. Until then, every recommendation here is Claude-Code-shaped.</li>
+        <li><b>Model-aware server design:</b> which discovery mode, catalog size and workflow tools each model size needs.</li>
+        <li><b>A policy and safety layer:</b> <code>ConfirmGate</code> + <code>ask()</code> + the decision-model seam, with human or model as the judge.</li>
+        <li><b>Observability</b> to compare model runs and debug hosts.</li>
+        <li><b>The toolkit repo:</b> turn what was learnt into something you install, so you don't rediscover it.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Risks carried forward</h3>
+      <ul class="plain">
+        <li><b>Version churn:</b> 4.3 removes the old skills providers; Code Mode and GenerativeUI are experimental; the docs already run ahead of 4.2.6.</li>
+        <li><b>The protocol-era split</b> affects elicitation, session visibility and skills. One connection can't use both <code>ctx.elicit</code> and skills.</li>
+        <li><b>Host fragmentation:</b> each host supports a different slice. The matrix has to stay alive.</li>
+        <li><b>Private API and upstream bugs</b> can break silently on upgrade. Pin tests catch some of this.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6 TOOLKIT -->
+<section id="toolkit">
+  <div class="sec-head"><div class="sec-num">06</div><h2>Toolkit candidates</h2>
+    <p class="lede">Readiness: <span class="pill p-ok">ready</span> lift as is · <span class="pill p-acc">generalise</span> remove CSV, path and name specifics · <span class="pill p-warn">promote</span> move out of <code>experiments/</code> into a package with tests · <span class="pill p-idle">write</span> exists only as notes.</p></div>
+  <div class="filters" role="group" aria-label="Filter by priority">
+    <button type="button" id="f-all" data-p="all" aria-pressed="true">All</button>
+    <button type="button" id="f-p1" data-p="P1" aria-pressed="false">P1 · first release</button>
+    <button type="button" id="f-p2" data-p="P2" aria-pressed="false">P2 · soon after</button>
+    <button type="button" id="f-p3" data-p="P3" aria-pressed="false">P3 · nice to have</button>
+    <span class="count" id="tk-count" aria-live="polite"></span>
+  </div>
+  <div class="tbl"><table id="toolkit-table">
+    <thead><tr><th>Artefact</th><th>Source</th><th>Gives</th><th>Readiness</th><th>Priority</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="5">Knowledge and retrieval</td></tr>
+      <tr data-p="P1"><td>Version-matched docs pipeline</td><td><code>fetch_docs</code>, <code>docs_index</code>, <code>docs_local</code></td><td>Offline docs matching the installed version</td><td><span class="pill p-acc">generalise</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td>Docs lookup-order rule</td><td>CLAUDE.md</td><td>Agents read the right docs first</td><td><span class="pill p-ok">ready</span></td><td>P1</td></tr>
+      <tr data-p="P2"><td>Docs-vs-version differences log</td><td><code>reference/README.md</code> + notes</td><td>Known traps</td><td><span class="pill p-idle">write</span></td><td>P2</td></tr>
+      <tr class="grp"><td colspan="5">Agent instructions and skills</td></tr>
+      <tr data-p="P1"><td>CLAUDE.md template</td><td><code>CLAUDE.md</code></td><td>An agent-ready project on day 1</td><td><span class="pill p-acc">generalise</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td>Upstream <code>fastmcp-server</code> / <code>-client-cli</code> skills</td><td><code>.claude/skills/</code>, <code>skills-lock.json</code></td><td>Vendor-maintained guidance</td><td><span class="pill p-ok">ready</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td>New skill: <code>fastmcp-4-gotchas</code></td><td>Gotchas from all 6 notes</td><td>Saves the hours each gotcha cost</td><td><span class="pill p-idle">write</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td>New skill: <code>fastmcp-hil</code></td><td><code>hil.md</code></td><td>Correct HIL the first time</td><td><span class="pill p-idle">write</span></td><td>P1</td></tr>
+      <tr data-p="P2"><td>New skills: discovery, apps, composition, testing</td><td>Matching notes</td><td>Decision tables on demand</td><td><span class="pill p-idle">write</span></td><td>P2</td></tr>
+      <tr data-p="P3"><td>Memory rules</td><td>auto-memory</td><td>Working agreements</td><td><span class="pill p-acc">generalise</span></td><td>P3</td></tr>
+      <tr class="grp"><td colspan="5">Libraries</td></tr>
+      <tr data-p="P1"><td><code>ModuleProvider</code> / <code>build_server</code> + preview CLI</td><td><code>generator/</code></td><td>Any typed module → tools</td><td><span class="pill p-ok">ready</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td><code>ask()</code> dual-era elicitation</td><td><code>08_hil/hil_ask.py</code></td><td>HIL that works in every era</td><td><span class="pill p-warn">promote</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td><code>ConfirmGate</code> + <code>decide</code> seam</td><td><code>08_hil/hil_gate.py</code></td><td>A policy gate for any server</td><td><span class="pill p-warn">promote</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td><code>ScriptedHandler</code></td><td><code>08_hil/hil_scripted.py</code></td><td>Testing elicitation without a person</td><td><span class="pill p-warn">promote</span></td><td>P1</td></tr>
+      <tr data-p="P2"><td><code>apply_discovery()</code> + gateway builder</td><td><code>servers/gateway.py</code></td><td>One switch for plain/bm25/regex/code</td><td><span class="pill p-acc">generalise</span></td><td>P2</td></tr>
+      <tr data-p="P2"><td>Skills-server builder + dynamic provider example</td><td><code>servers/skills_server.py</code></td><td>Avoids the "silently empty" gotcha</td><td><span class="pill p-acc">generalise</span></td><td>P2</td></tr>
+      <tr data-p="P2"><td>MCP skill → local install</td><td><code>06_skills/read_skills.py</code></td><td>The bridge for hosts that don't load MCP skills</td><td><span class="pill p-warn">promote</span></td><td>P2</td></tr>
+      <tr data-p="P3"><td>App result helper + lean-payload pattern</td><td><code>csv_dashboard.py</code></td><td>Apps that survive mounting</td><td><span class="pill p-acc">generalise</span></td><td>P3</td></tr>
+      <tr data-p="P3"><td>Guarded-write pattern</td><td><code>08_hil/hil_write.py</code></td><td>A template for destructive tools</td><td><span class="pill p-acc">generalise</span></td><td>P3</td></tr>
+      <tr class="grp"><td colspan="5">Test boilerplate</td></tr>
+      <tr data-p="P1"><td>In-memory Client patterns, asyncio auto, timeout, env fixture</td><td><code>tests/conftest.py</code>, <code>pyproject.toml</code></td><td>Fast offline tests</td><td><span class="pill p-ok">ready</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td>Both-era fixtures</td><td><code>test_hil.py</code></td><td>Tests that cover both protocol eras</td><td><span class="pill p-acc">generalise</span></td><td>P1</td></tr>
+      <tr data-p="P2"><td>Skills-valid, data-matches-generator, mounted-names tests</td><td><code>test_skills_server.py</code> etc.</td><td>Guards against drift</td><td><span class="pill p-acc">generalise</span></td><td>P2</td></tr>
+      <tr data-p="P2"><td>Upstream-bug pin test convention</td><td><code>test_stock_form_input_…</code></td><td>Tells you when to drop a workaround</td><td><span class="pill p-ok">ready</span></td><td>P2</td></tr>
+      <tr class="grp"><td colspan="5">Host checks and measurement</td></tr>
+      <tr data-p="P1"><td>Probe tools <code>hil_probe</code>, <code>apps_probe</code></td><td><code>hil_server.py</code>, <code>host_check.py</code></td><td>What a host really negotiates, in one call</td><td><span class="pill p-warn">promote</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td>Headless Claude Code check script</td><td>recipe in <code>apps.md</code>, <code>hil.md</code></td><td>Scripted, repeatable host checks</td><td><span class="pill p-idle">write</span></td><td>P1</td></tr>
+      <tr data-p="P2"><td><code>devshot.sh</code> + <code>cdp_shot.py</code></td><td><code>07_apps/screenshot/</code></td><td>Automated App render checks</td><td><span class="pill p-acc">generalise</span></td><td>P2</td></tr>
+      <tr data-p="P2"><td>Context-cost benchmark</td><td><code>05_discovery/benchmark.py</code></td><td>Cost per discovery mode</td><td><span class="pill p-acc">generalise</span></td><td>P2</td></tr>
+      <tr class="grp"><td colspan="5">Templates and process</td></tr>
+      <tr data-p="P1"><td>Server + test + <code>.mcp.json</code> (<code>python -m</code>) scaffold</td><td>conventions in <code>skeleton.md</code></td><td>A new server in a minute</td><td><span class="pill p-idle">write</span></td><td>P1</td></tr>
+      <tr data-p="P1"><td>Host-support matrix template</td><td><code>host_support.md</code></td><td>A starting checklist of host features</td><td><span class="pill p-acc">generalise</span></td><td>P1</td></tr>
+      <tr data-p="P2"><td>Findings note + primer/plan workflow + exit checklist</td><td><code>skeleton.md</code></td><td>A repeatable way to run labs</td><td><span class="pill p-ok">ready</span></td><td>P2</td></tr>
+      <tr data-p="P3"><td>Seeded sample-data generator</td><td><code>make_sample_data.py</code></td><td>Deterministic fixtures</td><td><span class="pill p-acc">generalise</span></td><td>P3</td></tr>
+    </tbody></table></div>
+</section>
+
+<!-- 7 GAPS -->
+<section id="gaps">
+  <div class="sec-head"><div class="sec-num">07</div><h2>Gaps and shortcomings for the toolkit</h2></div>
+  <div class="gaps">
+    <div class="gap"><b>No real-model eval harness</b><span>The benchmark uses a scripted "ideal model". A toolkit needs task-based agent evals: a known start state, a user-level request, an independent check of the outcome, a trace review.</span></div>
+    <div class="gap"><b>Single-host, single-OS evidence</b><span>Only the FastMCP Client and Claude Code, on Windows. The opencode column is empty; macOS and Linux are untested.</span></div>
+    <div class="gap"><b>No version-bump playbook</b><span>No routine for upgrade → refetch docs → diff tags → re-run probes and pin tests → update notes. The pieces exist but aren't wired together.</span></div>
+    <div class="gap"><b>No scaffolding</b><span>Servers, tests and <code>.mcp.json</code> entries are hand-written. A <code>new-server</code> command is the obvious first feature.</span></div>
+    <div class="gap"><b>Lab code isn't packaged</b><span>The HIL helpers, probes and screenshot harness use <code>sys.path</code> inserts and have no public API.</span></div>
+    <div class="gap"><b>No production concerns</b><span>No auth (which also blocks safe session visibility), no deployment beyond localhost, no observability, no rate limiting.</span></div>
+    <div class="gap"><b>No CI or pre-commit</b><span>Local-only by choice. A toolkit repo would at least want a pre-commit hook running ruff and pytest.</span></div>
+    <div class="gap"><b>Fragile dependencies</b><span>One private API, three unreported upstream bugs, experimental features. File the reports before building on them.</span></div>
+    <div class="gap"><b>Docs retrieval limits</b><span>BM25 only ("standard deviation" missed <code>stats_stdev</code>), FastMCP only. Add adjacent docs (prefab-ui, the MCP spec), maybe hybrid search.</span></div>
+    <div class="gap"><b>Skills bridge not built</b><span>No sync into <code>.claude/skills/</code>, and no check that a host actually <em>uses</em> a skill.</span></div>
+    <div class="gap"><b>Apps payload unsolved</b><span>No lean-payload or <code>text_only</code> pattern yet. App tools are costly in non-rendering hosts.</span></div>
+    <div class="gap"><b>Generator limits</b><span>No class methods, no config file, no description enrichment.</span></div>
+    <div class="gap"><b>No TypeScript path</b><span>Decide in Stage 10 whether the toolkit is Python-only.</span></div>
+    <div class="gap"><b>Knowledge lives in notes, not skills</b><span>The decision tables and gotchas can't yet be loaded on demand. Distilling them into skills is the cheapest, highest-value step.</span></div>
+  </div>
+  <div class="box">
+    <h3>Suggested toolkit core</h3>
+    <div class="core-list">
+      <span class="pill p-acc">docs pipeline</span><span class="pill p-acc">CLAUDE.md template</span><span class="pill p-acc">upstream + distilled skills</span><span class="pill p-acc">ModuleProvider</span><span class="pill p-acc">ask() / ConfirmGate / ScriptedHandler</span><span class="pill p-acc">probe server</span><span class="pill p-acc">headless host-check script</span><span class="pill p-acc">server scaffold</span><span class="pill p-acc">host-matrix template</span>
+    </div>
+    <p>Everything else follows once Stage 09 adds a second host.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Verified for this review on 2026-11-28: <code>uv run pytest</code> 297 passed; <code>ruff check</code> clean; <code>fastmcp list gateway --skills</code> (13 tools, 2 skills); <code>csv count</code> = 200; <code>statistics mean</code> = 2.0; <code>benchmark.py</code> matches <code>discovery.md</code>; <code>hil_client.py</code> gave every outcome in both eras; live MCP calls to <code>fastmcp-docs-local</code>, <code>oc-gateway</code> (Finance → 28) and <code>oc-gateway-code</code>.</span>
+    <span>Source of truth: <code>docs/reports/2026-11-28_phase2_review.md</code>.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filters button'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#toolkit-table tbody tr'));
+  var count = document.getElementById('tk-count');
+  function apply(p) {
+    var shown = 0;
+    rows.forEach(function (r) {
+      if (r.classList.contains('grp')) return;
+      var on = p === 'all' || r.getAttribute('data-p') === p;
+      r.hidden = !on;
+      if (on) shown++;
+    });
+    // hide group headers with no visible rows
+    rows.forEach(function (r, i) {
+      if (!r.classList.contains('grp')) return;
+      var any = false;
+      for (var j = i + 1; j < rows.length && !rows[j].classList.contains('grp'); j++) { if (!rows[j].hidden) { any = true; break; } }
+      r.hidden = !any;
+    });
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === p)); });
+    count.textContent = shown + ' artefact' + (shown === 1 ? '' : 's');
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-p')); }); });
+  apply('all');
+
+  // highlight the section in view
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.sections a'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    document.querySelectorAll('main section').forEach(function (s) { io.observe(s); });
+  }
+})();
+</script>
