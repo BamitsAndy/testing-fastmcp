@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "oc-hil": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "experiments/08_hil/hil_server.py"],
+      "env": { "OC_FASTMCP_DATA_DIR": ".cache/hil_data" }
+    }
+  }
+}

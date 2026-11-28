@@ -1,6 +1,6 @@
 # Stage 08: Human in the loop
 
-**Type:** lab · **Depends on:** 02, 07 (for the app-based providers) · **Status:** not started
+**Type:** lab · **Depends on:** 02, 07 (for the app-based providers) · **Status:** done 2026-11-28 (offline tests in both protocol eras; dev-apps screenshots; CLI and headless Claude Code host checks done; the interactive Claude Code check is pending the user). Plan + results: [stage_08_human_in_the_loop_plan.md](stage_08_human_in_the_loop_plan.md). Findings: `docs/reference/hil.md`.
 
 ## Goal
 Have the server ask the user before or during a tool call ("allow this write?", "pick one", "fill in these fields"). Compare protocol-level **elicitation** with the UI-based **Approval / Choice / FormInput** app providers, and record which hosts honour each.

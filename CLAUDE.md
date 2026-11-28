@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–07 are done; next is 08.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–08 are done (08's interactive Claude Code check is pending); next is 09.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
@@ -73,7 +73,13 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
   - Claude Code doesn't render Apps and passes the tool's `structuredContent` (the ~40 K-char UI JSON) to the model, not the text summary.
 - Apps lab (`experiments/07_apps/`): `quickstart.py`, `csv_table.py` (`show_dataset`), `csv_chart.py` (`chart_column`), `custom_html.py`, `generative.py`; preview any with `uv run fastmcp dev apps experiments/07_apps/<file> --no-reload`. What hosts get back: `uv run python experiments/07_apps/host_check.py`.
   - Verify rendering without a person: `experiments/07_apps/screenshot/devshot.sh SERVER LAUNCH_JSON OUT.png [WAIT] [STEPS]` (headless Chrome, clicks allowed). Host check in Claude Code: a headless `claude -p --permission-mode default --strict-mcp-config --mcp-config <one-server.json> ...` run (see `docs/reference/apps.md`).
-- Labs: `experiments/04_proxy/`, `experiments/05_discovery/`, `experiments/06_skills/` and `experiments/07_apps/` (each has a README). Lab tests live in `tests/experiments/` (its conftest puts the lab folders on `sys.path`).
+- HIL lab (`experiments/08_hil/`, see `docs/reference/hil.md`): elicitation tools, app cards, a confirm-gate middleware.
+  - **Writes never touch `data/`** (refused). Scratch copy: `uv run python experiments/08_hil/hil_seed.py --reset` → `.cache/hil_data/`, then `OC_FASTMCP_DATA_DIR=.cache/hil_data`.
+  - Both eras: `uv run python experiments/08_hil/hil_client.py` (scripted accept/decline/cancel). `ctx.elicit` only works on handshake (`mode="legacy"`) connections; the `Client` default, `fastmcp call` and Claude Code use 2026-07-28 (the guard pattern, `InputRequiredResult`). Use `hil_ask.ask()` for both.
+  - Answer from the CLI over HTTP: `printf 'true
+' | uv run fastmcp call http://127.0.0.1:8765/mcp delete_rows dataset=people 'where=[...]' --auth none`.
+  - Apps: `uv run fastmcp dev apps experiments/08_hil/hil_apps.py --no-reload`. Claude Code: `claude --strict-mcp-config --mcp-config experiments/08_hil/claude_hil.json` from the repo root; headless `claude -p` answers every prompt with cancel.
+- Labs: `experiments/04_proxy/`, `experiments/05_discovery/`, `experiments/06_skills/`, `experiments/07_apps/` and `experiments/08_hil/` (each has a README). Lab tests live in `tests/experiments/` (its conftest puts the lab folders on `sys.path`).
 - `pytest-timeout` is on: `timeout = 120` per test (`pyproject.toml`).
 - `fastmcp list/call <file.py>` does **not** pass project env vars (`OC_FASTMCP_*`) to the server: the stdio client forwards only a safe list. Use HTTP, an MCP config `env`, or `StdioTransport(env=...)`.
 - A source containing `:` (e.g. `"uv run fastmcp run https://..."`) needs `fastmcp list --command "..."`.

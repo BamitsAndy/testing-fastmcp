@@ -12,7 +12,7 @@ Each stage has a primer, `stage_NN_<slug>.md`. To start one, open a new Claude C
 | 05 ✅ | [Discovery at scale](stage_05_discovery_at_scale.md) | lab | 03 | `experiments/05_discovery/`, `docs/reference/discovery.md` | Tool Search and Code Mode compared on a large catalog |
 | 06 ✅ | [Skills over MCP](stage_06_skills_over_mcp.md) | lab | 02 | A skills server, `docs/reference/skills_over_mcp.md` | `fastmcp list --skills` shows the CSV skill; Claude Code use recorded |
 | 07 | [Apps and dashboards](stage_07_apps_dashboards.md) | lab → core | 02 | CSV table/chart app, then a dashboard | Renders in `fastmcp dev apps`; host matrix updated |
-| 08 | [Human in the loop](stage_08_human_in_the_loop.md) | lab | 02, 07 | Elicitation and Approval demos, `docs/reference/hil.md` | Accept, decline and cancel paths tested via a client handler |
+| 08 ✅ | [Human in the loop](stage_08_human_in_the_loop.md) | lab | 02, 07 | Elicitation and Approval demos, `docs/reference/hil.md` | Accept, decline and cancel paths tested via a client handler |
 | 09 | [opencode + local LLMs](stage_09_opencode_local_llms.md) | lab | 02–08 | opencode config, LM Studio notes, builtin-tool wrappers | Core servers work in opencode with a local model |
 | 10 | [TypeScript FastMCP](stage_10_typescript_fastmcp.md) (optional) | lab | 09 | `ts/` sub-project, one TS CSV tool | Runs locally and in opencode |
 | 11 | [Stretch](stage_11_stretch.md) | stretch | varies | Pick-list of ideas | Picked per session |

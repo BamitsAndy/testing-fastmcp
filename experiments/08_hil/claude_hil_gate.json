@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "oc-hil-gate": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "experiments/08_hil/hil_gate.py"]
+    }
+  }
+}

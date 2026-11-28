@@ -25,7 +25,7 @@ Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/
 - (Stage 02) MCP logging (`ctx.info`) is deprecated by SEP-2577. Find out what replaces it before Stage 11B (observability).
 - (Stage 04 → 09) `fastmcp-remote` (`uvx fastmcp-remote <url>`) as the stdio bridge to remote servers for opencode.
 - (Stage 04 → 05) Gateway-level visibility and renames over large proxied catalogs (`experiments/04_proxy/dev_gateway.py` is the seed).
-- (Stage 04 → 08) `ctx.elicit` only works in legacy mode, and never through a proxy to a stdio upstream. Try the modern-era `InputRequiredResult` pattern and see whether it crosses proxies.
+- (Stage 04 → 08) `ctx.elicit` only works in legacy mode, and never through a proxy to a stdio upstream. Try the modern-era `InputRequiredResult` pattern and see whether it crosses proxies. **Done in Stage 08:** it crosses a mount, an in-process proxy and a stdio-backed proxy (`docs/reference/hil.md` P6).
 - (Stage 04) An `oc-gateway-remote` `.mcp.json` entry with `env: {OC_FASTMCP_GATEWAY_REMOTE: "1"}`, if a host needs the docs proxy.
 - (Stage 06) A sync script that installs MCP-served skills into `.claude/skills/` (`read_skill` + `to_directory`), because Claude Code doesn't surface MCP skills natively (confirmed in S10). `experiments/06_skills/read_skills.py --install` is the seed.
 - (Stage 06) `SkillManifestProvider` over a non-file store (SQLite).
@@ -37,3 +37,8 @@ Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/
 - (Stage 07, stretch) Render check in Claude Desktop (stdio entry in `claude_desktop_config.json` → `uv run --directory <repo> python -m oc_fastmcp.servers.csv_dashboard`), and record the Apps rows for it in `host_support.md`.
 - (Stage 07 → 09) Generative UI with a real model: `experiments/07_apps/generative.py` (`generate_prefab_ui` runs model-written Prefab code in a Pyodide sandbox).
 - (Stage 07) Dashboard filters: a `where` builder in the UI (column / op / value) passed through `dashboard_view`.
+- (Stage 08) Report upstream: stock `FormInput` passes `on_submit` as a list, so prefab-ui doesn't fill in the form values and `submit_form` gets `{}` (gotcha D in `docs/reference/hil.md`; pinned by `test_stock_form_input_submits_no_values`). Switch the lab back to `FormInput` once it's fixed.
+- (Stage 08) If guarded writes ever move into core `csv_server`, promote the row-matching helper (`hil_write._matching_indexes` uses `csvtools._load` / `_filter`) to a public `csvtools` function.
+- (Stage 08 → 09) Elicitation and the confirm gate in opencode: which era does it negotiate, and does it show prompts?
+- (Stage 08 → 11) The decision-model gate: plug a model into `ConfirmGate(decide=...)` (`experiments/08_hil/hil_gate.py`). Background tasks must use the guard pattern too (`ctx.elicit` raises inside a task).
+- (Stage 08) `fastmcp call`'s terminal elicitation prompt doesn't list the choices for option fields (`value (string)`). Possible upstream improvement.
