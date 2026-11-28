@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stage 01 (local docs) is done; next is Stage 02.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01 (local docs) and 02 (CSV toolkit) are done; next is Stage 03.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
@@ -32,7 +32,7 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - `src/oc_fastmcp/lib/`: plain-Python libraries used by servers. `src/oc_fastmcp/scripts/`: maintenance scripts (`python -m oc_fastmcp.scripts.<name>`).
 - `.cache/` (gitignored): fetched docs.
 - `tests/`: pytest. Test servers through the in-memory `Client(mcp)` (no network). `asyncio_mode = "auto"`, so no `@pytest.mark.asyncio`.
-- `data/`: sample datasets. `experiments/`: throwaway scripts (never imported by `src/`).
+- `data/`: seeded sample datasets `people.csv` and `sales.csv` (regenerate with `uv run python -m oc_fastmcp.scripts.make_sample_data`, and don't hand-edit them: a test checks they match the generator). `experiments/`: throwaway scripts (never imported by `src/`).
 - `docs/plans/`: phase plans and backlog. `docs/plans/phase2/` holds the outcomes, the skeleton plan and the stage primers. `docs/reference/`: notes, version mapping, llms.txt snapshot.
 
 ## Run commands (verified 2026-11-28)
@@ -47,6 +47,11 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
   - Search: `uv run fastmcp call src/oc_fastmcp/servers/docs_local.py search_docs query="tool transformation"`
   - Read: `uv run fastmcp call src/oc_fastmcp/servers/docs_local.py read_page path=servers/tools`
   - Other tools: `list_sections`, `docs_version`; resource `docs://{path*}`. `OC_FASTMCP_DOCS_DIR` overrides the docs root.
+- CSV server (`csv_server`, library `lib/csvtools.py`, datasets from `OC_FASTMCP_DATA_DIR` or `data/`):
+  - stdio: `uv run fastmcp call src/oc_fastmcp/servers/csv_server.py profile_dataset dataset=people`
+  - Filters are JSON: `uv run fastmcp call src/oc_fastmcp/servers/csv_server.py column_stats dataset=people column=salary 'where=[{"column":"name","op":"contains","value":"an"}]'`
+  - HTTP: `uv run fastmcp run src/oc_fastmcp/servers/csv_server.py --transport http --port 8765`, then `uv run fastmcp call http://127.0.0.1:8765/mcp profile_dataset dataset=people --auth none`
+  - Demo client: `uv run python -m oc_fastmcp.clients.csv_client [--url http://127.0.0.1:8765/mcp]`
 - Windows: `fastmcp call` output garbles non-ASCII (e.g. `…`) unless `PYTHONIOENCODING=utf-8` is set.
 - `fastmcp run` ignores `if __name__ == "__main__"`.
 

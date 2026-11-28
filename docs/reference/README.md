@@ -19,4 +19,9 @@ The docs track FastMCP's `main` branch and may describe features newer than 4.2.
 - The docs MCP server exposes `search_fast_mcp`, `query_docs_filesystem_fast_mcp` and `submit_feedback`.
 - On Windows, printing docs results needs UTF-8 stdout (cp1252 crashes on `→`).
 - `main` was 14 commits ahead of `v4.2.6`. Rewritten on main since the tag: `servers/skills` (the 4.2.6 example is `release-notes`, main's is `issue-triage`). Small edits to `clients/client`, `changelog`, `updates`, `getting-started/upgrading/from-fastmcp-4-1`. The v4 page list is the same.
+- **MCP logging is deprecated:** `ctx.info(...)` etc. emits `MCPDeprecationWarning: The logging capability is deprecated as of 2026-07-28 (SEP-2577)`. Log messages still reach a client `log_handler` over stdio and HTTP in 4.2.6.
+- `Client("path/to/server.py")` (a string) triggers `FastMCPDeprecationWarning`: inferring stdio from a string is removed in FastMCP 5. Pass a `pathlib.Path` or an explicit `StdioTransport`.
+- Tool input schemas have **`$defs` inlined**: a `list[TypedDict] | None` parameter shows its full object schema in place, with no `$ref`.
+- A plain exception raised in a tool still reaches the client as `ToolError("Error calling tool 'x': <msg>")`, but the server logs a full traceback. Raise `fastmcp.exceptions.ToolError` for expected input errors.
+- `fastmcp call` parses array/object arguments as JSON from the tool schema (`where='[{...}]'`). `fastmcp list --resources` lists static resources only, not templates.
 - Git Bash (MSYS) rewrites git arguments that start with `/`, e.g. the sparse pattern `/docs/` becomes `C:/Program Files/Git/docs/`. Run git from Python `subprocess` (as `fetch_docs` does) or set `MSYS_NO_PATHCONV=1`.

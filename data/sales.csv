@@ -1,0 +1,1001 @@
+order_id,person_id,date,region,product,category,quantity,unit_price,amount
+1,100,2025-01-01,East,Laptop,Hardware,17,1199.00,20383.00
+2,173,2025-01-01,North,Headset,Accessories,4,89.00,356.00
+3,127,2025-01-01,North,Laptop,Hardware,18,1199.00,21582.00
+4,3,2025-01-01,South,Keyboard,Accessories,10,59.00,590.00
+5,82,2025-01-01,North,Office Suite,Software,15,99.00,1485.00
+6,194,2025-01-02,South,Cloud Backup,Software,9,120.00,1080.00
+7,143,2025-01-03,North,Keyboard,Accessories,13,59.00,767.00
+8,132,2025-01-03,East,Office Suite,Software,13,99.00,1287.00
+9,192,2025-01-03,West,Office Suite,Software,18,99.00,1782.00
+10,44,2025-01-04,East,Headset,Accessories,20,89.00,1780.00
+11,3,2025-01-05,East,Antivirus,Software,15,45.00,675.00
+12,132,2025-01-05,South,Monitor,Hardware,17,249.00,4233.00
+13,62,2025-01-05,West,Office Suite,Software,16,99.00,1584.00
+14,15,2025-01-06,North,Docking Station,Hardware,14,179.00,2506.00
+15,94,2025-01-06,East,Monitor,Hardware,11,249.00,2739.00
+16,103,2025-01-06,South,Cloud Backup,Software,12,120.00,1440.00
+17,94,2025-01-06,South,Keyboard,Accessories,16,59.00,944.00
+18,119,2025-01-07,East,Support Plan,Services,3,300.00,900.00
+19,98,2025-01-07,West,Headset,Accessories,17,89.00,1513.00
+20,3,2025-01-07,North,Docking Station,Hardware,8,179.00,1432.00
+21,119,2025-01-08,North,Support Plan,Services,7,300.00,2100.00
+22,63,2025-01-08,South,Mouse,Accessories,14,29.00,406.00
+23,177,2025-01-08,East,Laptop,Hardware,14,1199.00,16786.00
+24,175,2025-01-09,East,Docking Station,Hardware,9,179.00,1611.00
+25,42,2025-01-10,North,Docking Station,Hardware,17,179.00,3043.00
+26,6,2025-01-12,South,Keyboard,Accessories,11,59.00,649.00
+27,31,2025-01-12,South,Cloud Backup,Software,6,120.00,720.00
+28,120,2025-01-12,South,Keyboard,Accessories,2,59.00,118.00
+29,144,2025-01-13,East,Docking Station,Hardware,20,179.00,3580.00
+30,19,2025-01-13,West,Mouse,Accessories,1,29.00,29.00
+31,72,2025-01-14,West,Mouse,Accessories,15,29.00,435.00
+32,31,2025-01-14,East,Cloud Backup,Software,9,120.00,1080.00
+33,194,2025-01-15,North,Support Plan,Services,2,300.00,600.00
+34,132,2025-01-15,South,Keyboard,Accessories,17,59.00,1003.00
+35,135,2025-01-15,West,Office Suite,Software,15,99.00,1485.00
+36,137,2025-01-15,South,Cloud Backup,Software,19,120.00,2280.00
+37,60,2025-01-16,East,Monitor,Hardware,5,249.00,1245.00
+38,132,2025-01-17,South,Docking Station,Hardware,13,179.00,2327.00
+39,150,2025-01-17,South,Antivirus,Software,19,45.00,855.00
+40,31,2025-01-17,South,Laptop,Hardware,5,1199.00,5995.00
+41,199,2025-01-17,East,Laptop,Hardware,5,1199.00,5995.00
+42,29,2025-01-18,South,Headset,Accessories,15,89.00,1335.00
+43,9,2025-01-18,East,Keyboard,Accessories,15,59.00,885.00
+44,42,2025-01-18,South,Antivirus,Software,10,45.00,450.00
+45,175,2025-01-18,South,Office Suite,Software,8,99.00,792.00
+46,199,2025-01-19,West,Keyboard,Accessories,6,59.00,354.00
+47,175,2025-01-19,South,Cloud Backup,Software,13,120.00,1560.00
+48,159,2025-01-19,East,Support Plan,Services,6,300.00,1800.00
+49,75,2025-01-19,North,Office Suite,Software,19,99.00,1881.00
+50,5,2025-01-20,South,Antivirus,Software,2,45.00,90.00
+51,5,2025-01-21,East,Office Suite,Software,15,99.00,1485.00
+52,58,2025-01-21,West,Docking Station,Hardware,5,179.00,895.00
+53,127,2025-01-22,West,Office Suite,Software,19,99.00,1881.00
+54,19,2025-01-22,West,Monitor,Hardware,11,249.00,2739.00
+55,20,2025-01-23,East,Support Plan,Services,11,300.00,3300.00
+56,62,2025-01-23,North,Docking Station,Hardware,3,179.00,537.00
+57,3,2025-01-23,North,Mouse,Accessories,17,29.00,493.00
+58,51,2025-01-23,South,Cloud Backup,Software,1,120.00,120.00
+59,84,2025-01-24,South,Docking Station,Hardware,11,179.00,1969.00
+60,194,2025-01-24,East,Keyboard,Accessories,3,59.00,177.00
+61,15,2025-01-24,North,Cloud Backup,Software,4,120.00,480.00
+62,179,2025-01-25,East,Headset,Accessories,12,89.00,1068.00
+63,102,2025-01-25,East,Cloud Backup,Software,18,120.00,2160.00
+64,78,2025-01-26,South,Headset,Accessories,1,89.00,89.00
+65,60,2025-01-26,South,Mouse,Accessories,11,29.00,319.00
+66,29,2025-01-26,West,Antivirus,Software,8,45.00,360.00
+67,82,2025-01-27,South,Docking Station,Hardware,2,179.00,358.00
+68,136,2025-01-27,East,Keyboard,Accessories,11,59.00,649.00
+69,144,2025-01-28,South,Cloud Backup,Software,10,120.00,1200.00
+70,100,2025-01-28,North,Office Suite,Software,4,99.00,396.00
+71,84,2025-01-28,South,Antivirus,Software,10,45.00,450.00
+72,137,2025-01-28,North,Keyboard,Accessories,18,59.00,1062.00
+73,75,2025-01-28,South,Office Suite,Software,11,99.00,1089.00
+74,9,2025-01-28,South,Laptop,Hardware,3,1199.00,3597.00
+75,127,2025-01-28,North,Monitor,Hardware,16,249.00,3984.00
+76,135,2025-01-29,East,Headset,Accessories,9,89.00,801.00
+77,103,2025-01-29,North,Keyboard,Accessories,14,59.00,826.00
+78,94,2025-01-29,West,Monitor,Hardware,17,249.00,4233.00
+79,177,2025-01-29,South,Antivirus,Software,7,45.00,315.00
+80,194,2025-01-29,South,Headset,Accessories,18,89.00,1602.00
+81,194,2025-01-29,South,Antivirus,Software,12,45.00,540.00
+82,29,2025-01-29,East,Laptop,Hardware,6,1199.00,7194.00
+83,198,2025-01-30,South,Mouse,Accessories,7,29.00,203.00
+84,5,2025-01-31,West,Headset,Accessories,7,89.00,623.00
+85,100,2025-02-01,South,Antivirus,Software,20,45.00,900.00
+86,60,2025-02-01,South,Cloud Backup,Software,10,120.00,1200.00
+87,127,2025-02-01,West,Support Plan,Services,8,300.00,2400.00
+88,29,2025-02-01,East,Headset,Accessories,9,89.00,801.00
+89,60,2025-02-01,East,Mouse,Accessories,17,29.00,493.00
+90,29,2025-02-02,South,Headset,Accessories,16,89.00,1424.00
+91,135,2025-02-04,North,Monitor,Hardware,1,249.00,249.00
+92,160,2025-02-04,East,Mouse,Accessories,8,29.00,232.00
+93,63,2025-02-04,North,Support Plan,Services,9,300.00,2700.00
+94,6,2025-02-05,West,Monitor,Hardware,18,249.00,4482.00
+95,173,2025-02-06,East,Antivirus,Software,2,45.00,90.00
+96,199,2025-02-07,West,Monitor,Hardware,5,249.00,1245.00
+97,61,2025-02-07,West,Docking Station,Hardware,18,179.00,3222.00
+98,160,2025-02-07,East,Support Plan,Services,2,300.00,600.00
+99,198,2025-02-08,North,Antivirus,Software,2,45.00,90.00
+100,94,2025-02-08,North,Cloud Backup,Software,13,120.00,1560.00
+101,58,2025-02-08,North,Support Plan,Services,19,300.00,5700.00
+102,29,2025-02-09,East,Mouse,Accessories,5,29.00,145.00
+103,165,2025-02-10,East,Laptop,Hardware,10,1199.00,11990.00
+104,62,2025-02-10,South,Headset,Accessories,3,89.00,267.00
+105,58,2025-02-10,West,Cloud Backup,Software,8,120.00,960.00
+106,72,2025-02-10,West,Mouse,Accessories,1,29.00,29.00
+107,94,2025-02-10,North,Office Suite,Software,14,99.00,1386.00
+108,182,2025-02-11,West,Mouse,Accessories,20,29.00,580.00
+109,159,2025-02-11,North,Mouse,Accessories,10,29.00,290.00
+110,177,2025-02-12,North,Cloud Backup,Software,17,120.00,2040.00
+111,165,2025-02-13,East,Keyboard,Accessories,20,59.00,1180.00
+112,135,2025-02-13,South,Headset,Accessories,20,89.00,1780.00
+113,175,2025-02-13,North,Docking Station,Hardware,15,179.00,2685.00
+114,29,2025-02-13,West,Headset,Accessories,20,89.00,1780.00
+115,58,2025-02-13,West,Antivirus,Software,13,45.00,585.00
+116,177,2025-02-13,North,Docking Station,Hardware,5,179.00,895.00
+117,137,2025-02-14,North,Antivirus,Software,5,45.00,225.00
+118,63,2025-02-14,West,Cloud Backup,Software,17,120.00,2040.00
+119,30,2025-02-14,East,Mouse,Accessories,1,29.00,29.00
+120,84,2025-02-14,West,Laptop,Hardware,9,1199.00,10791.00
+121,179,2025-02-15,South,Headset,Accessories,2,89.00,178.00
+122,78,2025-02-15,North,Monitor,Hardware,8,249.00,1992.00
+123,75,2025-02-15,South,Support Plan,Services,5,300.00,1500.00
+124,60,2025-02-17,East,Headset,Accessories,6,89.00,534.00
+125,173,2025-02-17,East,Support Plan,Services,9,300.00,2700.00
+126,61,2025-02-17,West,Headset,Accessories,8,89.00,712.00
+127,165,2025-02-18,North,Cloud Backup,Software,3,120.00,360.00
+128,51,2025-02-19,North,Headset,Accessories,10,89.00,890.00
+129,19,2025-02-19,South,Docking Station,Hardware,15,179.00,2685.00
+130,11,2025-02-19,South,Docking Station,Hardware,17,179.00,3043.00
+131,119,2025-02-19,North,Monitor,Hardware,7,249.00,1743.00
+132,6,2025-02-20,West,Antivirus,Software,12,45.00,540.00
+133,5,2025-02-20,West,Docking Station,Hardware,2,179.00,358.00
+134,58,2025-02-20,South,Headset,Accessories,3,89.00,267.00
+135,42,2025-02-20,North,Monitor,Hardware,16,249.00,3984.00
+136,179,2025-02-21,East,Monitor,Hardware,19,249.00,4731.00
+137,150,2025-02-21,East,Headset,Accessories,14,89.00,1246.00
+138,9,2025-02-21,East,Monitor,Hardware,17,249.00,4233.00
+139,127,2025-02-22,North,Office Suite,Software,12,99.00,1188.00
+140,63,2025-02-22,North,Antivirus,Software,10,45.00,450.00
+141,82,2025-02-22,North,Mouse,Accessories,6,29.00,174.00
+142,100,2025-02-23,East,Docking Station,Hardware,1,179.00,179.00
+143,58,2025-02-23,North,Laptop,Hardware,11,1199.00,13189.00
+144,75,2025-02-24,North,Cloud Backup,Software,11,120.00,1320.00
+145,182,2025-02-24,West,Headset,Accessories,4,89.00,356.00
+146,103,2025-02-24,North,Keyboard,Accessories,14,59.00,826.00
+147,84,2025-02-24,East,Antivirus,Software,18,45.00,810.00
+148,3,2025-02-25,West,Headset,Accessories,18,89.00,1602.00
+149,144,2025-02-25,South,Laptop,Hardware,11,1199.00,13189.00
+150,127,2025-02-25,South,Headset,Accessories,16,89.00,1424.00
+151,6,2025-02-25,West,Docking Station,Hardware,3,179.00,537.00
+152,179,2025-02-26,East,Support Plan,Services,5,300.00,1500.00
+153,160,2025-02-26,East,Laptop,Hardware,11,1199.00,13189.00
+154,31,2025-02-27,East,Antivirus,Software,10,45.00,450.00
+155,51,2025-02-28,North,Docking Station,Hardware,9,179.00,1611.00
+156,78,2025-02-28,West,Laptop,Hardware,11,1199.00,13189.00
+157,91,2025-03-01,West,Mouse,Accessories,3,29.00,87.00
+158,199,2025-03-01,East,Monitor,Hardware,16,249.00,3984.00
+159,66,2025-03-01,East,Antivirus,Software,10,45.00,450.00
+160,160,2025-03-02,East,Antivirus,Software,10,45.00,450.00
+161,175,2025-03-02,West,Mouse,Accessories,7,29.00,203.00
+162,94,2025-03-02,South,Docking Station,Hardware,3,179.00,537.00
+163,103,2025-03-03,West,Office Suite,Software,7,99.00,693.00
+164,62,2025-03-04,North,Headset,Accessories,8,89.00,712.00
+165,44,2025-03-04,South,Docking Station,Hardware,17,179.00,3043.00
+166,61,2025-03-04,West,Antivirus,Software,9,45.00,405.00
+167,20,2025-03-05,West,Monitor,Hardware,4,249.00,996.00
+168,78,2025-03-05,East,Cloud Backup,Software,15,120.00,1800.00
+169,9,2025-03-06,East,Cloud Backup,Software,19,120.00,2280.00
+170,60,2025-03-06,West,Monitor,Hardware,10,249.00,2490.00
+171,19,2025-03-07,North,Support Plan,Services,20,300.00,6000.00
+172,100,2025-03-07,East,Headset,Accessories,4,89.00,356.00
+173,82,2025-03-08,East,Docking Station,Hardware,12,179.00,2148.00
+174,132,2025-03-08,West,Docking Station,Hardware,18,179.00,3222.00
+175,192,2025-03-08,East,Support Plan,Services,7,300.00,2100.00
+176,150,2025-03-08,North,Monitor,Hardware,16,249.00,3984.00
+177,9,2025-03-09,South,Mouse,Accessories,16,29.00,464.00
+178,160,2025-03-09,West,Monitor,Hardware,14,249.00,3486.00
+179,173,2025-03-09,South,Mouse,Accessories,8,29.00,232.00
+180,19,2025-03-09,North,Cloud Backup,Software,6,120.00,720.00
+181,78,2025-03-09,North,Mouse,Accessories,13,29.00,377.00
+182,132,2025-03-09,South,Office Suite,Software,6,99.00,594.00
+183,159,2025-03-09,South,Monitor,Hardware,17,249.00,4233.00
+184,119,2025-03-10,West,Cloud Backup,Software,18,120.00,2160.00
+185,30,2025-03-10,North,Support Plan,Services,19,300.00,5700.00
+186,102,2025-03-11,South,Docking Station,Hardware,1,179.00,179.00
+187,31,2025-03-11,East,Mouse,Accessories,3,29.00,87.00
+188,144,2025-03-11,West,Office Suite,Software,2,99.00,198.00
+189,159,2025-03-12,North,Office Suite,Software,4,99.00,396.00
+190,165,2025-03-12,North,Monitor,Hardware,1,249.00,249.00
+191,160,2025-03-12,West,Support Plan,Services,20,300.00,6000.00
+192,63,2025-03-13,South,Docking Station,Hardware,14,179.00,2506.00
+193,15,2025-03-13,North,Monitor,Hardware,15,249.00,3735.00
+194,102,2025-03-13,West,Laptop,Hardware,6,1199.00,7194.00
+195,19,2025-03-14,East,Cloud Backup,Software,3,120.00,360.00
+196,160,2025-03-14,West,Keyboard,Accessories,12,59.00,708.00
+197,102,2025-03-14,East,Mouse,Accessories,13,29.00,377.00
+198,6,2025-03-14,East,Cloud Backup,Software,16,120.00,1920.00
+199,102,2025-03-14,East,Support Plan,Services,4,300.00,1200.00
+200,127,2025-03-14,North,Laptop,Hardware,18,1199.00,21582.00
+201,137,2025-03-14,North,Antivirus,Software,16,45.00,720.00
+202,51,2025-03-15,East,Antivirus,Software,19,45.00,855.00
+203,136,2025-03-15,East,Mouse,Accessories,11,29.00,319.00
+204,82,2025-03-15,West,Keyboard,Accessories,9,59.00,531.00
+205,15,2025-03-16,East,Keyboard,Accessories,8,59.00,472.00
+206,179,2025-03-16,East,Cloud Backup,Software,12,120.00,1440.00
+207,198,2025-03-16,North,Docking Station,Hardware,3,179.00,537.00
+208,198,2025-03-16,North,Keyboard,Accessories,11,59.00,649.00
+209,29,2025-03-17,North,Monitor,Hardware,14,249.00,3486.00
+210,137,2025-03-17,East,Laptop,Hardware,8,1199.00,9592.00
+211,29,2025-03-18,West,Cloud Backup,Software,7,120.00,840.00
+212,132,2025-03-18,East,Docking Station,Hardware,18,179.00,3222.00
+213,6,2025-03-19,North,Headset,Accessories,19,89.00,1691.00
+214,11,2025-03-19,North,Laptop,Hardware,8,1199.00,9592.00
+215,136,2025-03-20,North,Mouse,Accessories,6,29.00,174.00
+216,150,2025-03-20,West,Mouse,Accessories,9,29.00,261.00
+217,132,2025-03-20,West,Cloud Backup,Software,8,120.00,960.00
+218,165,2025-03-21,North,Docking Station,Hardware,15,179.00,2685.00
+219,72,2025-03-21,North,Mouse,Accessories,20,29.00,580.00
+220,199,2025-03-22,West,Laptop,Hardware,4,1199.00,4796.00
+221,100,2025-03-22,South,Cloud Backup,Software,1,120.00,120.00
+222,175,2025-03-22,North,Office Suite,Software,13,99.00,1287.00
+223,137,2025-03-23,East,Antivirus,Software,17,45.00,765.00
+224,51,2025-03-23,East,Support Plan,Services,14,300.00,4200.00
+225,42,2025-03-23,West,Support Plan,Services,11,300.00,3300.00
+226,62,2025-03-23,West,Monitor,Hardware,15,249.00,3735.00
+227,177,2025-03-23,West,Keyboard,Accessories,19,59.00,1121.00
+228,177,2025-03-24,East,Headset,Accessories,3,89.00,267.00
+229,78,2025-03-24,North,Docking Station,Hardware,6,179.00,1074.00
+230,61,2025-03-24,North,Docking Station,Hardware,14,179.00,2506.00
+231,62,2025-03-25,South,Cloud Backup,Software,3,120.00,360.00
+232,160,2025-03-25,North,Cloud Backup,Software,4,120.00,480.00
+233,62,2025-03-26,South,Antivirus,Software,5,45.00,225.00
+234,144,2025-03-26,West,Laptop,Hardware,14,1199.00,16786.00
+235,94,2025-03-26,South,Antivirus,Software,5,45.00,225.00
+236,198,2025-03-26,West,Cloud Backup,Software,18,120.00,2160.00
+237,31,2025-03-27,South,Monitor,Hardware,15,249.00,3735.00
+238,6,2025-03-27,East,Support Plan,Services,5,300.00,1500.00
+239,15,2025-03-27,South,Office Suite,Software,14,99.00,1386.00
+240,103,2025-03-28,North,Laptop,Hardware,19,1199.00,22781.00
+241,100,2025-03-29,West,Laptop,Hardware,19,1199.00,22781.00
+242,160,2025-03-29,North,Laptop,Hardware,1,1199.00,1199.00
+243,62,2025-03-29,South,Docking Station,Hardware,17,179.00,3043.00
+244,119,2025-03-29,North,Keyboard,Accessories,5,59.00,295.00
+245,63,2025-03-30,West,Antivirus,Software,13,45.00,585.00
+246,159,2025-03-30,West,Docking Station,Hardware,18,179.00,3222.00
+247,72,2025-03-30,South,Support Plan,Services,13,300.00,3900.00
+248,194,2025-03-31,North,Headset,Accessories,9,89.00,801.00
+249,62,2025-03-31,West,Office Suite,Software,18,99.00,1782.00
+250,194,2025-03-31,West,Mouse,Accessories,19,29.00,551.00
+251,194,2025-03-31,North,Laptop,Hardware,4,1199.00,4796.00
+252,132,2025-03-31,West,Support Plan,Services,18,300.00,5400.00
+253,20,2025-04-01,North,Headset,Accessories,10,89.00,890.00
+254,143,2025-04-01,East,Office Suite,Software,11,99.00,1089.00
+255,94,2025-04-01,North,Mouse,Accessories,10,29.00,290.00
+256,15,2025-04-01,West,Keyboard,Accessories,20,59.00,1180.00
+257,127,2025-04-02,West,Docking Station,Hardware,3,179.00,537.00
+258,84,2025-04-03,South,Laptop,Hardware,10,1199.00,11990.00
+259,165,2025-04-03,North,Keyboard,Accessories,11,59.00,649.00
+260,143,2025-04-04,South,Office Suite,Software,16,99.00,1584.00
+261,102,2025-04-04,East,Support Plan,Services,9,300.00,2700.00
+262,102,2025-04-05,North,Keyboard,Accessories,18,59.00,1062.00
+263,78,2025-04-05,East,Monitor,Hardware,18,249.00,4482.00
+264,44,2025-04-05,North,Docking Station,Hardware,17,179.00,3043.00
+265,173,2025-04-05,North,Antivirus,Software,13,45.00,585.00
+266,11,2025-04-06,West,Monitor,Hardware,5,249.00,1245.00
+267,43,2025-04-06,East,Keyboard,Accessories,12,59.00,708.00
+268,179,2025-04-07,North,Headset,Accessories,5,89.00,445.00
+269,78,2025-04-08,South,Mouse,Accessories,18,29.00,522.00
+270,72,2025-04-08,East,Cloud Backup,Software,12,120.00,1440.00
+271,29,2025-04-08,East,Office Suite,Software,17,99.00,1683.00
+272,30,2025-04-09,South,Office Suite,Software,5,99.00,495.00
+273,137,2025-04-11,South,Monitor,Hardware,9,249.00,2241.00
+274,127,2025-04-12,West,Keyboard,Accessories,16,59.00,944.00
+275,100,2025-04-13,North,Headset,Accessories,20,89.00,1780.00
+276,102,2025-04-13,South,Keyboard,Accessories,7,59.00,413.00
+277,103,2025-04-14,South,Laptop,Hardware,18,1199.00,21582.00
+278,91,2025-04-14,South,Office Suite,Software,1,99.00,99.00
+279,20,2025-04-14,North,Keyboard,Accessories,4,59.00,236.00
+280,160,2025-04-15,West,Keyboard,Accessories,14,59.00,826.00
+281,165,2025-04-15,West,Mouse,Accessories,20,29.00,580.00
+282,51,2025-04-16,North,Support Plan,Services,1,300.00,300.00
+283,98,2025-04-16,West,Headset,Accessories,11,89.00,979.00
+284,20,2025-04-16,South,Keyboard,Accessories,20,59.00,1180.00
+285,100,2025-04-18,South,Office Suite,Software,16,99.00,1584.00
+286,119,2025-04-18,South,Antivirus,Software,14,45.00,630.00
+287,44,2025-04-19,West,Antivirus,Software,2,45.00,90.00
+288,173,2025-04-20,South,Office Suite,Software,12,99.00,1188.00
+289,44,2025-04-20,East,Monitor,Hardware,12,249.00,2988.00
+290,58,2025-04-21,South,Monitor,Hardware,1,249.00,249.00
+291,3,2025-04-22,West,Monitor,Hardware,5,249.00,1245.00
+292,82,2025-04-22,West,Monitor,Hardware,18,249.00,4482.00
+293,61,2025-04-22,West,Docking Station,Hardware,12,179.00,2148.00
+294,150,2025-04-22,North,Docking Station,Hardware,2,179.00,358.00
+295,132,2025-04-22,North,Support Plan,Services,13,300.00,3900.00
+296,44,2025-04-23,South,Docking Station,Hardware,20,179.00,3580.00
+297,5,2025-04-23,West,Office Suite,Software,12,99.00,1188.00
+298,198,2025-04-24,South,Laptop,Hardware,2,1199.00,2398.00
+299,199,2025-04-24,South,Support Plan,Services,7,300.00,2100.00
+300,62,2025-04-24,South,Headset,Accessories,1,89.00,89.00
+301,75,2025-04-25,North,Cloud Backup,Software,3,120.00,360.00
+302,173,2025-04-25,North,Antivirus,Software,5,45.00,225.00
+303,31,2025-04-25,North,Antivirus,Software,2,45.00,90.00
+304,82,2025-04-25,East,Keyboard,Accessories,12,59.00,708.00
+305,78,2025-04-25,West,Antivirus,Software,9,45.00,405.00
+306,51,2025-04-26,East,Antivirus,Software,16,45.00,720.00
+307,198,2025-04-26,East,Support Plan,Services,15,300.00,4500.00
+308,66,2025-04-27,East,Monitor,Hardware,6,249.00,1494.00
+309,120,2025-04-27,North,Docking Station,Hardware,16,179.00,2864.00
+310,19,2025-04-27,North,Cloud Backup,Software,14,120.00,1680.00
+311,194,2025-04-28,South,Antivirus,Software,13,45.00,585.00
+312,175,2025-04-28,West,Keyboard,Accessories,4,59.00,236.00
+313,43,2025-04-28,South,Mouse,Accessories,9,29.00,261.00
+314,137,2025-04-29,South,Support Plan,Services,19,300.00,5700.00
+315,4,2025-04-30,East,Laptop,Hardware,14,1199.00,16786.00
+316,6,2025-04-30,South,Laptop,Hardware,3,1199.00,3597.00
+317,194,2025-04-30,South,Office Suite,Software,2,99.00,198.00
+318,137,2025-04-30,East,Office Suite,Software,6,99.00,594.00
+319,9,2025-05-01,East,Laptop,Hardware,5,1199.00,5995.00
+320,160,2025-05-01,North,Headset,Accessories,12,89.00,1068.00
+321,82,2025-05-01,North,Antivirus,Software,13,45.00,585.00
+322,192,2025-05-01,West,Monitor,Hardware,9,249.00,2241.00
+323,173,2025-05-03,North,Headset,Accessories,14,89.00,1246.00
+324,19,2025-05-04,West,Office Suite,Software,13,99.00,1287.00
+325,119,2025-05-04,North,Mouse,Accessories,5,29.00,145.00
+326,136,2025-05-04,South,Cloud Backup,Software,11,120.00,1320.00
+327,132,2025-05-05,East,Headset,Accessories,16,89.00,1424.00
+328,100,2025-05-05,East,Cloud Backup,Software,19,120.00,2280.00
+329,198,2025-05-06,West,Cloud Backup,Software,19,120.00,2280.00
+330,177,2025-05-06,South,Mouse,Accessories,18,29.00,522.00
+331,42,2025-05-07,East,Support Plan,Services,16,300.00,4800.00
+332,61,2025-05-07,North,Monitor,Hardware,20,249.00,4980.00
+333,58,2025-05-07,West,Monitor,Hardware,12,249.00,2988.00
+334,63,2025-05-07,South,Keyboard,Accessories,1,59.00,59.00
+335,179,2025-05-08,West,Laptop,Hardware,4,1199.00,4796.00
+336,20,2025-05-09,North,Mouse,Accessories,20,29.00,580.00
+337,3,2025-05-09,South,Antivirus,Software,2,45.00,90.00
+338,198,2025-05-09,West,Keyboard,Accessories,7,59.00,413.00
+339,44,2025-05-10,East,Support Plan,Services,1,300.00,300.00
+340,135,2025-05-11,North,Keyboard,Accessories,6,59.00,354.00
+341,175,2025-05-11,East,Cloud Backup,Software,18,120.00,2160.00
+342,192,2025-05-12,East,Antivirus,Software,18,45.00,810.00
+343,198,2025-05-13,North,Docking Station,Hardware,6,179.00,1074.00
+344,61,2025-05-13,West,Laptop,Hardware,16,1199.00,19184.00
+345,98,2025-05-15,South,Headset,Accessories,15,89.00,1335.00
+346,42,2025-05-15,South,Mouse,Accessories,20,29.00,580.00
+347,84,2025-05-16,West,Antivirus,Software,12,45.00,540.00
+348,61,2025-05-16,West,Mouse,Accessories,15,29.00,435.00
+349,42,2025-05-17,South,Laptop,Hardware,2,1199.00,2398.00
+350,165,2025-05-17,West,Docking Station,Hardware,10,179.00,1790.00
+351,20,2025-05-18,East,Cloud Backup,Software,6,120.00,720.00
+352,20,2025-05-18,North,Keyboard,Accessories,12,59.00,708.00
+353,192,2025-05-18,West,Headset,Accessories,18,89.00,1602.00
+354,150,2025-05-19,East,Monitor,Hardware,13,249.00,3237.00
+355,98,2025-05-20,South,Keyboard,Accessories,17,59.00,1003.00
+356,143,2025-05-20,West,Docking Station,Hardware,1,179.00,179.00
+357,94,2025-05-20,South,Docking Station,Hardware,11,179.00,1969.00
+358,91,2025-05-21,North,Docking Station,Hardware,20,179.00,3580.00
+359,119,2025-05-21,East,Laptop,Hardware,1,1199.00,1199.00
+360,5,2025-05-21,South,Mouse,Accessories,10,29.00,290.00
+361,94,2025-05-21,South,Laptop,Hardware,1,1199.00,1199.00
+362,143,2025-05-21,East,Monitor,Hardware,17,249.00,4233.00
+363,160,2025-05-21,East,Keyboard,Accessories,4,59.00,236.00
+364,29,2025-05-22,South,Office Suite,Software,12,99.00,1188.00
+365,6,2025-05-22,South,Keyboard,Accessories,14,59.00,826.00
+366,175,2025-05-23,East,Cloud Backup,Software,17,120.00,2040.00
+367,91,2025-05-23,East,Cloud Backup,Software,2,120.00,240.00
+368,4,2025-05-24,North,Support Plan,Services,8,300.00,2400.00
+369,62,2025-05-24,West,Docking Station,Hardware,10,179.00,1790.00
+370,198,2025-05-24,South,Support Plan,Services,3,300.00,900.00
+371,144,2025-05-24,South,Monitor,Hardware,17,249.00,4233.00
+372,127,2025-05-24,South,Cloud Backup,Software,1,120.00,120.00
+373,63,2025-05-25,West,Mouse,Accessories,18,29.00,522.00
+374,98,2025-05-25,East,Cloud Backup,Software,3,120.00,360.00
+375,136,2025-05-25,East,Antivirus,Software,20,45.00,900.00
+376,173,2025-05-25,North,Headset,Accessories,18,89.00,1602.00
+377,160,2025-05-25,East,Laptop,Hardware,7,1199.00,8393.00
+378,51,2025-05-26,West,Headset,Accessories,8,89.00,712.00
+379,6,2025-05-26,South,Headset,Accessories,6,89.00,534.00
+380,159,2025-05-26,South,Keyboard,Accessories,6,59.00,354.00
+381,75,2025-05-27,North,Laptop,Hardware,2,1199.00,2398.00
+382,5,2025-05-27,West,Keyboard,Accessories,5,59.00,295.00
+383,177,2025-05-28,East,Office Suite,Software,7,99.00,693.00
+384,102,2025-05-28,South,Antivirus,Software,6,45.00,270.00
+385,6,2025-05-29,West,Keyboard,Accessories,4,59.00,236.00
+386,137,2025-05-29,East,Mouse,Accessories,7,29.00,203.00
+387,9,2025-05-30,West,Cloud Backup,Software,18,120.00,2160.00
+388,5,2025-05-31,South,Monitor,Hardware,15,249.00,3735.00
+389,66,2025-05-31,West,Headset,Accessories,13,89.00,1157.00
+390,44,2025-06-02,East,Antivirus,Software,10,45.00,450.00
+391,3,2025-06-02,North,Headset,Accessories,2,89.00,178.00
+392,143,2025-06-02,South,Headset,Accessories,16,89.00,1424.00
+393,137,2025-06-03,East,Keyboard,Accessories,13,59.00,767.00
+394,84,2025-06-03,West,Cloud Backup,Software,9,120.00,1080.00
+395,75,2025-06-03,South,Monitor,Hardware,11,249.00,2739.00
+396,100,2025-06-03,North,Support Plan,Services,8,300.00,2400.00
+397,20,2025-06-03,West,Monitor,Hardware,8,249.00,1992.00
+398,192,2025-06-03,North,Mouse,Accessories,9,29.00,261.00
+399,66,2025-06-04,North,Office Suite,Software,9,99.00,891.00
+400,66,2025-06-04,East,Support Plan,Services,4,300.00,1200.00
+401,98,2025-06-04,West,Headset,Accessories,7,89.00,623.00
+402,94,2025-06-04,South,Mouse,Accessories,12,29.00,348.00
+403,66,2025-06-05,North,Office Suite,Software,7,99.00,693.00
+404,143,2025-06-05,South,Support Plan,Services,20,300.00,6000.00
+405,84,2025-06-05,West,Docking Station,Hardware,14,179.00,2506.00
+406,51,2025-06-06,North,Docking Station,Hardware,4,179.00,716.00
+407,143,2025-06-06,South,Laptop,Hardware,13,1199.00,15587.00
+408,11,2025-06-06,South,Antivirus,Software,18,45.00,810.00
+409,119,2025-06-06,East,Laptop,Hardware,8,1199.00,9592.00
+410,102,2025-06-07,West,Antivirus,Software,15,45.00,675.00
+411,159,2025-06-07,North,Antivirus,Software,15,45.00,675.00
+412,44,2025-06-07,West,Mouse,Accessories,12,29.00,348.00
+413,19,2025-06-07,East,Keyboard,Accessories,20,59.00,1180.00
+414,6,2025-06-08,South,Support Plan,Services,20,300.00,6000.00
+415,159,2025-06-09,East,Office Suite,Software,13,99.00,1287.00
+416,94,2025-06-10,West,Mouse,Accessories,1,29.00,29.00
+417,5,2025-06-11,East,Laptop,Hardware,7,1199.00,8393.00
+418,58,2025-06-11,West,Mouse,Accessories,10,29.00,290.00
+419,94,2025-06-11,North,Monitor,Hardware,16,249.00,3984.00
+420,75,2025-06-11,West,Support Plan,Services,19,300.00,5700.00
+421,160,2025-06-11,West,Cloud Backup,Software,7,120.00,840.00
+422,137,2025-06-11,West,Office Suite,Software,12,99.00,1188.00
+423,173,2025-06-11,West,Antivirus,Software,18,45.00,810.00
+424,199,2025-06-12,East,Cloud Backup,Software,20,120.00,2400.00
+425,15,2025-06-13,South,Antivirus,Software,18,45.00,810.00
+426,177,2025-06-13,South,Monitor,Hardware,16,249.00,3984.00
+427,72,2025-06-13,South,Monitor,Hardware,8,249.00,1992.00
+428,150,2025-06-13,South,Support Plan,Services,13,300.00,3900.00
+429,42,2025-06-14,North,Support Plan,Services,16,300.00,4800.00
+430,30,2025-06-15,East,Support Plan,Services,18,300.00,5400.00
+431,60,2025-06-15,East,Mouse,Accessories,16,29.00,464.00
+432,58,2025-06-15,South,Office Suite,Software,3,99.00,297.00
+433,127,2025-06-16,West,Antivirus,Software,7,45.00,315.00
+434,182,2025-06-16,West,Support Plan,Services,20,300.00,6000.00
+435,15,2025-06-16,East,Cloud Backup,Software,19,120.00,2280.00
+436,20,2025-06-17,East,Support Plan,Services,17,300.00,5100.00
+437,43,2025-06-17,South,Support Plan,Services,2,300.00,600.00
+438,62,2025-06-17,South,Office Suite,Software,17,99.00,1683.00
+439,144,2025-06-18,South,Antivirus,Software,13,45.00,585.00
+440,42,2025-06-18,South,Headset,Accessories,5,89.00,445.00
+441,192,2025-06-18,West,Support Plan,Services,13,300.00,3900.00
+442,75,2025-06-19,North,Office Suite,Software,1,99.00,99.00
+443,43,2025-06-19,North,Mouse,Accessories,9,29.00,261.00
+444,144,2025-06-19,North,Office Suite,Software,14,99.00,1386.00
+445,15,2025-06-19,South,Keyboard,Accessories,2,59.00,118.00
+446,192,2025-06-19,North,Mouse,Accessories,14,29.00,406.00
+447,4,2025-06-19,South,Office Suite,Software,16,99.00,1584.00
+448,159,2025-06-19,East,Mouse,Accessories,19,29.00,551.00
+449,159,2025-06-20,East,Laptop,Hardware,4,1199.00,4796.00
+450,159,2025-06-21,North,Antivirus,Software,6,45.00,270.00
+451,179,2025-06-21,East,Monitor,Hardware,2,249.00,498.00
+452,120,2025-06-21,West,Keyboard,Accessories,15,59.00,885.00
+453,175,2025-06-22,East,Keyboard,Accessories,1,59.00,59.00
+454,9,2025-06-22,East,Monitor,Hardware,16,249.00,3984.00
+455,103,2025-06-22,South,Antivirus,Software,13,45.00,585.00
+456,78,2025-06-23,South,Cloud Backup,Software,15,120.00,1800.00
+457,182,2025-06-23,East,Cloud Backup,Software,12,120.00,1440.00
+458,198,2025-06-23,West,Mouse,Accessories,11,29.00,319.00
+459,160,2025-06-26,East,Mouse,Accessories,8,29.00,232.00
+460,132,2025-06-26,West,Headset,Accessories,10,89.00,890.00
+461,100,2025-06-27,West,Cloud Backup,Software,8,120.00,960.00
+462,103,2025-06-27,West,Antivirus,Software,2,45.00,90.00
+463,78,2025-06-28,West,Headset,Accessories,14,89.00,1246.00
+464,160,2025-06-29,West,Mouse,Accessories,19,29.00,551.00
+465,78,2025-06-29,West,Cloud Backup,Software,16,120.00,1920.00
+466,19,2025-06-29,South,Laptop,Hardware,14,1199.00,16786.00
+467,66,2025-06-29,South,Cloud Backup,Software,2,120.00,240.00
+468,137,2025-06-30,South,Cloud Backup,Software,1,120.00,120.00
+469,135,2025-06-30,North,Mouse,Accessories,7,29.00,203.00
+470,173,2025-06-30,South,Office Suite,Software,6,99.00,594.00
+471,84,2025-06-30,North,Mouse,Accessories,11,29.00,319.00
+472,94,2025-06-30,East,Antivirus,Software,20,45.00,900.00
+473,120,2025-07-01,East,Antivirus,Software,11,45.00,495.00
+474,11,2025-07-01,North,Monitor,Hardware,1,249.00,249.00
+475,137,2025-07-01,South,Antivirus,Software,19,45.00,855.00
+476,66,2025-07-02,South,Support Plan,Services,16,300.00,4800.00
+477,98,2025-07-02,South,Monitor,Hardware,2,249.00,498.00
+478,144,2025-07-03,East,Office Suite,Software,18,99.00,1782.00
+479,78,2025-07-03,West,Antivirus,Software,1,45.00,45.00
+480,66,2025-07-03,West,Keyboard,Accessories,6,59.00,354.00
+481,5,2025-07-03,West,Mouse,Accessories,18,29.00,522.00
+482,127,2025-07-03,North,Office Suite,Software,19,99.00,1881.00
+483,94,2025-07-04,East,Laptop,Hardware,10,1199.00,11990.00
+484,182,2025-07-04,North,Antivirus,Software,2,45.00,90.00
+485,103,2025-07-04,North,Office Suite,Software,15,99.00,1485.00
+486,6,2025-07-04,South,Laptop,Hardware,15,1199.00,17985.00
+487,198,2025-07-04,South,Cloud Backup,Software,9,120.00,1080.00
+488,119,2025-07-04,West,Laptop,Hardware,7,1199.00,8393.00
+489,58,2025-07-04,East,Office Suite,Software,11,99.00,1089.00
+490,4,2025-07-05,East,Antivirus,Software,12,45.00,540.00
+491,30,2025-07-05,North,Keyboard,Accessories,6,59.00,354.00
+492,179,2025-07-05,West,Headset,Accessories,15,89.00,1335.00
+493,84,2025-07-06,South,Office Suite,Software,2,99.00,198.00
+494,100,2025-07-06,West,Mouse,Accessories,2,29.00,58.00
+495,119,2025-07-07,West,Support Plan,Services,5,300.00,1500.00
+496,173,2025-07-07,West,Keyboard,Accessories,9,59.00,531.00
+497,194,2025-07-07,North,Headset,Accessories,18,89.00,1602.00
+498,192,2025-07-08,West,Headset,Accessories,4,89.00,356.00
+499,132,2025-07-08,West,Docking Station,Hardware,18,179.00,3222.00
+500,30,2025-07-08,South,Office Suite,Software,19,99.00,1881.00
+501,98,2025-07-08,West,Support Plan,Services,8,300.00,2400.00
+502,58,2025-07-09,South,Mouse,Accessories,3,29.00,87.00
+503,84,2025-07-09,North,Cloud Backup,Software,17,120.00,2040.00
+504,44,2025-07-09,North,Monitor,Hardware,9,249.00,2241.00
+505,132,2025-07-10,North,Headset,Accessories,3,89.00,267.00
+506,60,2025-07-10,North,Laptop,Hardware,16,1199.00,19184.00
+507,51,2025-07-10,West,Monitor,Hardware,1,249.00,249.00
+508,199,2025-07-10,West,Antivirus,Software,11,45.00,495.00
+509,103,2025-07-11,South,Laptop,Hardware,13,1199.00,15587.00
+510,42,2025-07-11,North,Laptop,Hardware,18,1199.00,21582.00
+511,62,2025-07-12,South,Cloud Backup,Software,5,120.00,600.00
+512,78,2025-07-13,West,Monitor,Hardware,13,249.00,3237.00
+513,30,2025-07-13,West,Antivirus,Software,20,45.00,900.00
+514,29,2025-07-14,South,Monitor,Hardware,9,249.00,2241.00
+515,175,2025-07-14,East,Laptop,Hardware,20,1199.00,23980.00
+516,75,2025-07-14,North,Headset,Accessories,11,89.00,979.00
+517,4,2025-07-15,South,Antivirus,Software,4,45.00,180.00
+518,9,2025-07-15,South,Monitor,Hardware,9,249.00,2241.00
+519,58,2025-07-16,South,Mouse,Accessories,1,29.00,29.00
+520,60,2025-07-16,South,Laptop,Hardware,3,1199.00,3597.00
+521,100,2025-07-16,North,Cloud Backup,Software,14,120.00,1680.00
+522,173,2025-07-16,West,Support Plan,Services,2,300.00,600.00
+523,198,2025-07-17,West,Office Suite,Software,9,99.00,891.00
+524,119,2025-07-18,North,Keyboard,Accessories,16,59.00,944.00
+525,84,2025-07-18,North,Laptop,Hardware,10,1199.00,11990.00
+526,199,2025-07-18,West,Docking Station,Hardware,6,179.00,1074.00
+527,91,2025-07-19,North,Office Suite,Software,19,99.00,1881.00
+528,4,2025-07-19,North,Cloud Backup,Software,11,120.00,1320.00
+529,137,2025-07-20,North,Support Plan,Services,13,300.00,3900.00
+530,63,2025-07-20,North,Keyboard,Accessories,18,59.00,1062.00
+531,194,2025-07-21,East,Cloud Backup,Software,9,120.00,1080.00
+532,143,2025-07-21,North,Antivirus,Software,5,45.00,225.00
+533,61,2025-07-21,South,Mouse,Accessories,14,29.00,406.00
+534,3,2025-07-22,East,Keyboard,Accessories,10,59.00,590.00
+535,72,2025-07-22,North,Monitor,Hardware,8,249.00,1992.00
+536,150,2025-07-22,West,Cloud Backup,Software,12,120.00,1440.00
+537,19,2025-07-22,South,Headset,Accessories,19,89.00,1691.00
+538,120,2025-07-22,North,Mouse,Accessories,17,29.00,493.00
+539,182,2025-07-23,North,Docking Station,Hardware,9,179.00,1611.00
+540,31,2025-07-23,East,Office Suite,Software,11,99.00,1089.00
+541,159,2025-07-23,South,Support Plan,Services,9,300.00,2700.00
+542,94,2025-07-23,East,Mouse,Accessories,10,29.00,290.00
+543,19,2025-07-25,West,Docking Station,Hardware,6,179.00,1074.00
+544,75,2025-07-25,East,Cloud Backup,Software,12,120.00,1440.00
+545,192,2025-07-26,North,Mouse,Accessories,6,29.00,174.00
+546,15,2025-07-26,West,Office Suite,Software,1,99.00,99.00
+547,132,2025-07-27,North,Cloud Backup,Software,20,120.00,2400.00
+548,43,2025-07-28,West,Mouse,Accessories,15,29.00,435.00
+549,78,2025-07-29,East,Docking Station,Hardware,10,179.00,1790.00
+550,144,2025-07-29,North,Mouse,Accessories,9,29.00,261.00
+551,66,2025-07-29,West,Keyboard,Accessories,7,59.00,413.00
+552,63,2025-07-29,East,Support Plan,Services,10,300.00,3000.00
+553,19,2025-07-30,West,Office Suite,Software,16,99.00,1584.00
+554,44,2025-07-30,South,Office Suite,Software,6,99.00,594.00
+555,15,2025-07-31,East,Mouse,Accessories,2,29.00,58.00
+556,75,2025-07-31,East,Office Suite,Software,10,99.00,990.00
+557,177,2025-08-01,North,Docking Station,Hardware,4,179.00,716.00
+558,31,2025-08-02,South,Antivirus,Software,2,45.00,90.00
+559,51,2025-08-02,East,Mouse,Accessories,11,29.00,319.00
+560,173,2025-08-02,North,Docking Station,Hardware,9,179.00,1611.00
+561,78,2025-08-02,East,Laptop,Hardware,13,1199.00,15587.00
+562,119,2025-08-03,South,Cloud Backup,Software,17,120.00,2040.00
+563,173,2025-08-03,South,Cloud Backup,Software,15,120.00,1800.00
+564,66,2025-08-04,East,Office Suite,Software,7,99.00,693.00
+565,119,2025-08-05,North,Antivirus,Software,20,45.00,900.00
+566,5,2025-08-05,East,Support Plan,Services,3,300.00,900.00
+567,5,2025-08-05,North,Mouse,Accessories,5,29.00,145.00
+568,199,2025-08-05,North,Antivirus,Software,10,45.00,450.00
+569,192,2025-08-05,West,Laptop,Hardware,17,1199.00,20383.00
+570,30,2025-08-05,East,Headset,Accessories,15,89.00,1335.00
+571,43,2025-08-06,North,Office Suite,Software,18,99.00,1782.00
+572,159,2025-08-06,North,Mouse,Accessories,7,29.00,203.00
+573,102,2025-08-06,South,Docking Station,Hardware,6,179.00,1074.00
+574,3,2025-08-07,North,Laptop,Hardware,12,1199.00,14388.00
+575,29,2025-08-07,East,Docking Station,Hardware,4,179.00,716.00
+576,51,2025-08-07,West,Docking Station,Hardware,15,179.00,2685.00
+577,192,2025-08-08,East,Laptop,Hardware,11,1199.00,13189.00
+578,11,2025-08-09,South,Monitor,Hardware,14,249.00,3486.00
+579,60,2025-08-09,East,Mouse,Accessories,3,29.00,87.00
+580,132,2025-08-10,West,Laptop,Hardware,6,1199.00,7194.00
+581,127,2025-08-10,West,Antivirus,Software,2,45.00,90.00
+582,6,2025-08-11,South,Support Plan,Services,19,300.00,5700.00
+583,137,2025-08-11,West,Monitor,Hardware,5,249.00,1245.00
+584,136,2025-08-11,North,Keyboard,Accessories,16,59.00,944.00
+585,29,2025-08-12,North,Office Suite,Software,17,99.00,1683.00
+586,173,2025-08-12,West,Keyboard,Accessories,6,59.00,354.00
+587,127,2025-08-12,West,Mouse,Accessories,14,29.00,406.00
+588,165,2025-08-13,West,Laptop,Hardware,8,1199.00,9592.00
+589,82,2025-08-13,South,Mouse,Accessories,2,29.00,58.00
+590,15,2025-08-13,West,Docking Station,Hardware,16,179.00,2864.00
+591,61,2025-08-13,West,Support Plan,Services,3,300.00,900.00
+592,31,2025-08-13,West,Mouse,Accessories,3,29.00,87.00
+593,159,2025-08-15,South,Cloud Backup,Software,20,120.00,2400.00
+594,137,2025-08-15,South,Keyboard,Accessories,12,59.00,708.00
+595,75,2025-08-16,North,Office Suite,Software,12,99.00,1188.00
+596,144,2025-08-16,South,Monitor,Hardware,7,249.00,1743.00
+597,127,2025-08-16,South,Antivirus,Software,9,45.00,405.00
+598,11,2025-08-16,North,Laptop,Hardware,7,1199.00,8393.00
+599,62,2025-08-17,West,Docking Station,Hardware,10,179.00,1790.00
+600,72,2025-08-17,North,Keyboard,Accessories,15,59.00,885.00
+601,165,2025-08-17,South,Headset,Accessories,9,89.00,801.00
+602,5,2025-08-17,North,Monitor,Hardware,20,249.00,4980.00
+603,31,2025-08-17,North,Cloud Backup,Software,12,120.00,1440.00
+604,98,2025-08-17,East,Docking Station,Hardware,16,179.00,2864.00
+605,62,2025-08-17,East,Cloud Backup,Software,10,120.00,1200.00
+606,61,2025-08-18,South,Office Suite,Software,20,99.00,1980.00
+607,78,2025-08-18,West,Cloud Backup,Software,12,120.00,1440.00
+608,43,2025-08-18,West,Headset,Accessories,3,89.00,267.00
+609,66,2025-08-18,South,Headset,Accessories,20,89.00,1780.00
+610,6,2025-08-19,North,Antivirus,Software,5,45.00,225.00
+611,60,2025-08-19,South,Office Suite,Software,4,99.00,396.00
+612,198,2025-08-19,North,Keyboard,Accessories,11,59.00,649.00
+613,5,2025-08-19,East,Mouse,Accessories,10,29.00,290.00
+614,30,2025-08-19,West,Keyboard,Accessories,4,59.00,236.00
+615,179,2025-08-19,West,Support Plan,Services,4,300.00,1200.00
+616,78,2025-08-19,West,Headset,Accessories,14,89.00,1246.00
+617,102,2025-08-19,East,Mouse,Accessories,11,29.00,319.00
+618,29,2025-08-19,East,Monitor,Hardware,17,249.00,4233.00
+619,63,2025-08-19,North,Cloud Backup,Software,14,120.00,1680.00
+620,137,2025-08-20,East,Monitor,Hardware,15,249.00,3735.00
+621,75,2025-08-21,North,Headset,Accessories,18,89.00,1602.00
+622,119,2025-08-22,South,Docking Station,Hardware,16,179.00,2864.00
+623,84,2025-08-22,North,Keyboard,Accessories,17,59.00,1003.00
+624,127,2025-08-22,North,Docking Station,Hardware,3,179.00,537.00
+625,94,2025-08-22,North,Antivirus,Software,4,45.00,180.00
+626,30,2025-08-23,East,Monitor,Hardware,11,249.00,2739.00
+627,42,2025-08-23,North,Support Plan,Services,20,300.00,6000.00
+628,42,2025-08-23,North,Docking Station,Hardware,11,179.00,1969.00
+629,199,2025-08-23,South,Docking Station,Hardware,12,179.00,2148.00
+630,30,2025-08-23,West,Antivirus,Software,10,45.00,450.00
+631,43,2025-08-23,South,Monitor,Hardware,13,249.00,3237.00
+632,103,2025-08-23,North,Keyboard,Accessories,7,59.00,413.00
+633,3,2025-08-23,West,Support Plan,Services,9,300.00,2700.00
+634,4,2025-08-24,East,Monitor,Hardware,5,249.00,1245.00
+635,62,2025-08-25,West,Antivirus,Software,3,45.00,135.00
+636,94,2025-08-25,East,Docking Station,Hardware,19,179.00,3401.00
+637,173,2025-08-25,South,Antivirus,Software,1,45.00,45.00
+638,91,2025-08-25,South,Docking Station,Hardware,18,179.00,3222.00
+639,82,2025-08-26,South,Office Suite,Software,12,99.00,1188.00
+640,62,2025-08-26,East,Mouse,Accessories,15,29.00,435.00
+641,194,2025-08-26,West,Headset,Accessories,12,89.00,1068.00
+642,6,2025-08-27,North,Support Plan,Services,9,300.00,2700.00
+643,9,2025-08-29,West,Keyboard,Accessories,15,59.00,885.00
+644,62,2025-08-29,South,Antivirus,Software,8,45.00,360.00
+645,199,2025-08-29,West,Keyboard,Accessories,17,59.00,1003.00
+646,136,2025-08-31,North,Office Suite,Software,19,99.00,1881.00
+647,31,2025-08-31,East,Support Plan,Services,15,300.00,4500.00
+648,63,2025-09-01,West,Laptop,Hardware,12,1199.00,14388.00
+649,11,2025-09-01,North,Keyboard,Accessories,11,59.00,649.00
+650,20,2025-09-02,East,Monitor,Hardware,6,249.00,1494.00
+651,58,2025-09-02,South,Cloud Backup,Software,5,120.00,600.00
+652,165,2025-09-03,West,Headset,Accessories,13,89.00,1157.00
+653,63,2025-09-03,East,Mouse,Accessories,16,29.00,464.00
+654,175,2025-09-03,South,Office Suite,Software,9,99.00,891.00
+655,127,2025-09-03,West,Monitor,Hardware,12,249.00,2988.00
+656,102,2025-09-04,North,Docking Station,Hardware,12,179.00,2148.00
+657,44,2025-09-04,West,Antivirus,Software,14,45.00,630.00
+658,84,2025-09-05,West,Keyboard,Accessories,15,59.00,885.00
+659,66,2025-09-06,South,Keyboard,Accessories,7,59.00,413.00
+660,20,2025-09-07,South,Antivirus,Software,4,45.00,180.00
+661,31,2025-09-07,North,Docking Station,Hardware,16,179.00,2864.00
+662,120,2025-09-08,East,Antivirus,Software,17,45.00,765.00
+663,58,2025-09-08,West,Antivirus,Software,11,45.00,495.00
+664,66,2025-09-08,East,Cloud Backup,Software,5,120.00,600.00
+665,150,2025-09-08,East,Support Plan,Services,13,300.00,3900.00
+666,160,2025-09-09,South,Support Plan,Services,10,300.00,3000.00
+667,127,2025-09-09,South,Cloud Backup,Software,19,120.00,2280.00
+668,177,2025-09-09,East,Keyboard,Accessories,3,59.00,177.00
+669,144,2025-09-09,North,Laptop,Hardware,7,1199.00,8393.00
+670,182,2025-09-10,North,Keyboard,Accessories,8,59.00,472.00
+671,150,2025-09-10,South,Monitor,Hardware,19,249.00,4731.00
+672,182,2025-09-11,South,Laptop,Hardware,13,1199.00,15587.00
+673,103,2025-09-12,West,Headset,Accessories,12,89.00,1068.00
+674,159,2025-09-12,South,Mouse,Accessories,17,29.00,493.00
+675,198,2025-09-13,North,Monitor,Hardware,4,249.00,996.00
+676,20,2025-09-13,North,Support Plan,Services,17,300.00,5100.00
+677,84,2025-09-13,South,Laptop,Hardware,6,1199.00,7194.00
+678,11,2025-09-14,North,Office Suite,Software,15,99.00,1485.00
+679,78,2025-09-15,East,Keyboard,Accessories,4,59.00,236.00
+680,82,2025-09-16,West,Laptop,Hardware,3,1199.00,3597.00
+681,119,2025-09-16,West,Laptop,Hardware,7,1199.00,8393.00
+682,132,2025-09-16,North,Office Suite,Software,20,99.00,1980.00
+683,136,2025-09-17,West,Monitor,Hardware,20,249.00,4980.00
+684,120,2025-09-17,West,Support Plan,Services,13,300.00,3900.00
+685,165,2025-09-17,West,Monitor,Hardware,10,249.00,2490.00
+686,199,2025-09-17,North,Monitor,Hardware,1,249.00,249.00
+687,62,2025-09-17,East,Monitor,Hardware,10,249.00,2490.00
+688,136,2025-09-18,West,Keyboard,Accessories,7,59.00,413.00
+689,103,2025-09-18,West,Antivirus,Software,12,45.00,540.00
+690,43,2025-09-18,West,Keyboard,Accessories,4,59.00,236.00
+691,3,2025-09-19,East,Support Plan,Services,4,300.00,1200.00
+692,51,2025-09-19,East,Antivirus,Software,13,45.00,585.00
+693,103,2025-09-19,North,Keyboard,Accessories,15,59.00,885.00
+694,75,2025-09-20,South,Monitor,Hardware,13,249.00,3237.00
+695,127,2025-09-20,West,Office Suite,Software,18,99.00,1782.00
+696,60,2025-09-21,North,Headset,Accessories,19,89.00,1691.00
+697,175,2025-09-21,North,Keyboard,Accessories,6,59.00,354.00
+698,177,2025-09-21,South,Support Plan,Services,6,300.00,1800.00
+699,160,2025-09-22,South,Support Plan,Services,2,300.00,600.00
+700,75,2025-09-23,East,Office Suite,Software,16,99.00,1584.00
+701,72,2025-09-23,East,Docking Station,Hardware,8,179.00,1432.00
+702,103,2025-09-23,South,Headset,Accessories,8,89.00,712.00
+703,43,2025-09-23,South,Laptop,Hardware,10,1199.00,11990.00
+704,4,2025-09-23,South,Headset,Accessories,20,89.00,1780.00
+705,199,2025-09-24,West,Keyboard,Accessories,11,59.00,649.00
+706,132,2025-09-24,South,Antivirus,Software,8,45.00,360.00
+707,44,2025-09-24,West,Monitor,Hardware,2,249.00,498.00
+708,173,2025-09-24,East,Headset,Accessories,15,89.00,1335.00
+709,19,2025-09-24,North,Support Plan,Services,17,300.00,5100.00
+710,102,2025-09-24,West,Support Plan,Services,19,300.00,5700.00
+711,198,2025-09-24,East,Cloud Backup,Software,2,120.00,240.00
+712,72,2025-09-25,East,Keyboard,Accessories,16,59.00,944.00
+713,78,2025-09-25,North,Laptop,Hardware,15,1199.00,17985.00
+714,15,2025-09-26,South,Keyboard,Accessories,4,59.00,236.00
+715,62,2025-09-26,North,Cloud Backup,Software,2,120.00,240.00
+716,9,2025-09-27,North,Antivirus,Software,12,45.00,540.00
+717,137,2025-09-27,East,Mouse,Accessories,7,29.00,203.00
+718,144,2025-09-27,South,Cloud Backup,Software,7,120.00,840.00
+719,150,2025-09-27,North,Cloud Backup,Software,19,120.00,2280.00
+720,150,2025-09-29,South,Mouse,Accessories,2,29.00,58.00
+721,43,2025-09-29,South,Headset,Accessories,4,89.00,356.00
+722,3,2025-09-30,West,Office Suite,Software,1,99.00,99.00
+723,72,2025-09-30,East,Laptop,Hardware,19,1199.00,22781.00
+724,5,2025-09-30,North,Support Plan,Services,20,300.00,6000.00
+725,136,2025-09-30,North,Docking Station,Hardware,16,179.00,2864.00
+726,127,2025-09-30,North,Docking Station,Hardware,3,179.00,537.00
+727,137,2025-10-01,North,Keyboard,Accessories,10,59.00,590.00
+728,159,2025-10-01,West,Docking Station,Hardware,8,179.00,1432.00
+729,100,2025-10-01,North,Docking Station,Hardware,10,179.00,1790.00
+730,11,2025-10-02,South,Office Suite,Software,12,99.00,1188.00
+731,192,2025-10-02,South,Support Plan,Services,4,300.00,1200.00
+732,19,2025-10-02,East,Docking Station,Hardware,14,179.00,2506.00
+733,127,2025-10-02,North,Support Plan,Services,11,300.00,3300.00
+734,100,2025-10-03,South,Cloud Backup,Software,18,120.00,2160.00
+735,31,2025-10-03,West,Docking Station,Hardware,4,179.00,716.00
+736,150,2025-10-03,West,Docking Station,Hardware,3,179.00,537.00
+737,179,2025-10-04,North,Monitor,Hardware,17,249.00,4233.00
+738,159,2025-10-04,East,Support Plan,Services,13,300.00,3900.00
+739,127,2025-10-05,East,Docking Station,Hardware,3,179.00,537.00
+740,192,2025-10-05,West,Monitor,Hardware,12,249.00,2988.00
+741,103,2025-10-05,East,Keyboard,Accessories,6,59.00,354.00
+742,177,2025-10-05,North,Support Plan,Services,1,300.00,300.00
+743,61,2025-10-05,West,Office Suite,Software,18,99.00,1782.00
+744,135,2025-10-05,South,Mouse,Accessories,5,29.00,145.00
+745,194,2025-10-06,West,Antivirus,Software,13,45.00,585.00
+746,84,2025-10-06,West,Antivirus,Software,6,45.00,270.00
+747,58,2025-10-06,West,Laptop,Hardware,18,1199.00,21582.00
+748,136,2025-10-06,West,Monitor,Hardware,10,249.00,2490.00
+749,9,2025-10-06,West,Headset,Accessories,13,89.00,1157.00
+750,31,2025-10-06,East,Mouse,Accessories,19,29.00,551.00
+751,182,2025-10-07,East,Keyboard,Accessories,13,59.00,767.00
+752,43,2025-10-07,East,Antivirus,Software,7,45.00,315.00
+753,160,2025-10-07,South,Keyboard,Accessories,19,59.00,1121.00
+754,31,2025-10-08,East,Support Plan,Services,9,300.00,2700.00
+755,177,2025-10-09,East,Antivirus,Software,15,45.00,675.00
+756,127,2025-10-09,South,Cloud Backup,Software,15,120.00,1800.00
+757,84,2025-10-09,West,Headset,Accessories,16,89.00,1424.00
+758,144,2025-10-09,North,Antivirus,Software,15,45.00,675.00
+759,175,2025-10-09,North,Keyboard,Accessories,2,59.00,118.00
+760,31,2025-10-10,South,Mouse,Accessories,17,29.00,493.00
+761,82,2025-10-10,East,Cloud Backup,Software,18,120.00,2160.00
+762,58,2025-10-11,West,Keyboard,Accessories,1,59.00,59.00
+763,72,2025-10-11,West,Office Suite,Software,8,99.00,792.00
+764,51,2025-10-11,East,Headset,Accessories,3,89.00,267.00
+765,160,2025-10-11,East,Mouse,Accessories,14,29.00,406.00
+766,165,2025-10-11,South,Antivirus,Software,11,45.00,495.00
+767,127,2025-10-12,West,Keyboard,Accessories,12,59.00,708.00
+768,15,2025-10-13,West,Monitor,Hardware,11,249.00,2739.00
+769,182,2025-10-13,West,Cloud Backup,Software,18,120.00,2160.00
+770,75,2025-10-13,West,Office Suite,Software,2,99.00,198.00
+771,61,2025-10-14,East,Monitor,Hardware,18,249.00,4482.00
+772,60,2025-10-15,East,Mouse,Accessories,18,29.00,522.00
+773,6,2025-10-15,West,Keyboard,Accessories,15,59.00,885.00
+774,165,2025-10-15,East,Docking Station,Hardware,6,179.00,1074.00
+775,159,2025-10-15,South,Monitor,Hardware,20,249.00,4980.00
+776,42,2025-10-15,South,Cloud Backup,Software,19,120.00,2280.00
+777,98,2025-10-16,West,Keyboard,Accessories,16,59.00,944.00
+778,9,2025-10-16,North,Antivirus,Software,12,45.00,540.00
+779,5,2025-10-16,West,Keyboard,Accessories,20,59.00,1180.00
+780,61,2025-10-16,East,Docking Station,Hardware,7,179.00,1253.00
+781,29,2025-10-16,South,Support Plan,Services,19,300.00,5700.00
+782,98,2025-10-17,South,Docking Station,Hardware,13,179.00,2327.00
+783,11,2025-10-17,North,Office Suite,Software,6,99.00,594.00
+784,72,2025-10-17,East,Antivirus,Software,16,45.00,720.00
+785,31,2025-10-17,South,Office Suite,Software,6,99.00,594.00
+786,91,2025-10-17,East,Headset,Accessories,18,89.00,1602.00
+787,144,2025-10-17,South,Cloud Backup,Software,5,120.00,600.00
+788,66,2025-10-17,South,Laptop,Hardware,6,1199.00,7194.00
+789,199,2025-10-18,North,Support Plan,Services,13,300.00,3900.00
+790,127,2025-10-18,North,Headset,Accessories,9,89.00,801.00
+791,78,2025-10-19,West,Docking Station,Hardware,5,179.00,895.00
+792,103,2025-10-20,South,Cloud Backup,Software,2,120.00,240.00
+793,127,2025-10-20,South,Antivirus,Software,17,45.00,765.00
+794,175,2025-10-20,North,Cloud Backup,Software,20,120.00,2400.00
+795,15,2025-10-20,North,Support Plan,Services,2,300.00,600.00
+796,5,2025-10-21,North,Keyboard,Accessories,8,59.00,472.00
+797,19,2025-10-21,North,Antivirus,Software,17,45.00,765.00
+798,192,2025-10-21,West,Office Suite,Software,15,99.00,1485.00
+799,43,2025-10-21,East,Docking Station,Hardware,12,179.00,2148.00
+800,44,2025-10-22,East,Antivirus,Software,10,45.00,450.00
+801,20,2025-10-22,West,Cloud Backup,Software,20,120.00,2400.00
+802,9,2025-10-22,South,Headset,Accessories,18,89.00,1602.00
+803,182,2025-10-23,South,Monitor,Hardware,16,249.00,3984.00
+804,179,2025-10-23,South,Laptop,Hardware,17,1199.00,20383.00
+805,177,2025-10-23,South,Cloud Backup,Software,8,120.00,960.00
+806,5,2025-10-23,West,Support Plan,Services,10,300.00,3000.00
+807,160,2025-10-24,South,Antivirus,Software,6,45.00,270.00
+808,135,2025-10-25,South,Antivirus,Software,6,45.00,270.00
+809,63,2025-10-25,North,Office Suite,Software,16,99.00,1584.00
+810,165,2025-10-26,West,Monitor,Hardware,7,249.00,1743.00
+811,75,2025-10-26,South,Keyboard,Accessories,9,59.00,531.00
+812,159,2025-10-27,West,Cloud Backup,Software,6,120.00,720.00
+813,20,2025-10-27,North,Monitor,Hardware,7,249.00,1743.00
+814,72,2025-10-27,South,Office Suite,Software,17,99.00,1683.00
+815,58,2025-10-27,East,Docking Station,Hardware,12,179.00,2148.00
+816,160,2025-10-27,South,Support Plan,Services,10,300.00,3000.00
+817,143,2025-10-28,South,Keyboard,Accessories,18,59.00,1062.00
+818,137,2025-10-28,South,Keyboard,Accessories,4,59.00,236.00
+819,192,2025-10-28,South,Monitor,Hardware,7,249.00,1743.00
+820,43,2025-10-28,South,Docking Station,Hardware,1,179.00,179.00
+821,84,2025-10-30,West,Keyboard,Accessories,4,59.00,236.00
+822,82,2025-10-30,South,Support Plan,Services,19,300.00,5700.00
+823,42,2025-10-31,South,Monitor,Hardware,19,249.00,4731.00
+824,66,2025-11-01,West,Antivirus,Software,3,45.00,135.00
+825,6,2025-11-01,North,Antivirus,Software,20,45.00,900.00
+826,20,2025-11-02,West,Docking Station,Hardware,20,179.00,3580.00
+827,102,2025-11-02,West,Laptop,Hardware,10,1199.00,11990.00
+828,132,2025-11-02,West,Laptop,Hardware,1,1199.00,1199.00
+829,98,2025-11-02,North,Keyboard,Accessories,11,59.00,649.00
+830,135,2025-11-02,West,Antivirus,Software,6,45.00,270.00
+831,94,2025-11-03,West,Cloud Backup,Software,3,120.00,360.00
+832,82,2025-11-03,North,Keyboard,Accessories,17,59.00,1003.00
+833,60,2025-11-03,South,Docking Station,Hardware,15,179.00,2685.00
+834,84,2025-11-05,East,Keyboard,Accessories,5,59.00,295.00
+835,175,2025-11-05,South,Support Plan,Services,18,300.00,5400.00
+836,63,2025-11-06,West,Support Plan,Services,7,300.00,2100.00
+837,173,2025-11-06,East,Keyboard,Accessories,20,59.00,1180.00
+838,66,2025-11-06,West,Mouse,Accessories,3,29.00,87.00
+839,199,2025-11-06,West,Keyboard,Accessories,17,59.00,1003.00
+840,98,2025-11-07,East,Office Suite,Software,5,99.00,495.00
+841,44,2025-11-07,South,Docking Station,Hardware,9,179.00,1611.00
+842,44,2025-11-07,North,Laptop,Hardware,12,1199.00,14388.00
+843,199,2025-11-08,West,Laptop,Hardware,5,1199.00,5995.00
+844,84,2025-11-08,South,Antivirus,Software,13,45.00,585.00
+845,31,2025-11-09,West,Support Plan,Services,7,300.00,2100.00
+846,31,2025-11-09,West,Support Plan,Services,15,300.00,4500.00
+847,63,2025-11-10,South,Keyboard,Accessories,20,59.00,1180.00
+848,100,2025-11-10,East,Mouse,Accessories,9,29.00,261.00
+849,177,2025-11-10,East,Mouse,Accessories,17,29.00,493.00
+850,4,2025-11-10,East,Keyboard,Accessories,6,59.00,354.00
+851,175,2025-11-11,South,Cloud Backup,Software,1,120.00,120.00
+852,144,2025-11-11,South,Office Suite,Software,8,99.00,792.00
+853,78,2025-11-11,East,Office Suite,Software,3,99.00,297.00
+854,94,2025-11-12,North,Keyboard,Accessories,16,59.00,944.00
+855,44,2025-11-12,East,Keyboard,Accessories,6,59.00,354.00
+856,194,2025-11-12,East,Docking Station,Hardware,2,179.00,358.00
+857,192,2025-11-12,West,Monitor,Hardware,7,249.00,1743.00
+858,173,2025-11-13,North,Monitor,Hardware,17,249.00,4233.00
+859,144,2025-11-13,North,Antivirus,Software,1,45.00,45.00
+860,127,2025-11-14,West,Office Suite,Software,11,99.00,1089.00
+861,61,2025-11-14,North,Mouse,Accessories,4,29.00,116.00
+862,179,2025-11-14,South,Support Plan,Services,12,300.00,3600.00
+863,60,2025-11-14,South,Mouse,Accessories,18,29.00,522.00
+864,143,2025-11-15,West,Mouse,Accessories,14,29.00,406.00
+865,3,2025-11-17,North,Antivirus,Software,18,45.00,810.00
+866,58,2025-11-17,North,Antivirus,Software,7,45.00,315.00
+867,132,2025-11-17,South,Antivirus,Software,8,45.00,360.00
+868,72,2025-11-17,East,Docking Station,Hardware,12,179.00,2148.00
+869,63,2025-11-18,East,Support Plan,Services,20,300.00,6000.00
+870,194,2025-11-18,South,Cloud Backup,Software,7,120.00,840.00
+871,20,2025-11-19,South,Laptop,Hardware,14,1199.00,16786.00
+872,100,2025-11-19,North,Mouse,Accessories,9,29.00,261.00
+873,119,2025-11-19,North,Antivirus,Software,13,45.00,585.00
+874,182,2025-11-20,East,Support Plan,Services,2,300.00,600.00
+875,20,2025-11-21,East,Cloud Backup,Software,16,120.00,1920.00
+876,72,2025-11-21,East,Laptop,Hardware,11,1199.00,13189.00
+877,5,2025-11-22,West,Cloud Backup,Software,16,120.00,1920.00
+878,42,2025-11-22,East,Monitor,Hardware,9,249.00,2241.00
+879,102,2025-11-22,South,Cloud Backup,Software,6,120.00,720.00
+880,137,2025-11-23,West,Docking Station,Hardware,2,179.00,358.00
+881,30,2025-11-23,East,Laptop,Hardware,7,1199.00,8393.00
+882,137,2025-11-24,North,Support Plan,Services,14,300.00,4200.00
+883,31,2025-11-24,West,Cloud Backup,Software,6,120.00,720.00
+884,119,2025-11-24,East,Headset,Accessories,16,89.00,1424.00
+885,11,2025-11-24,South,Cloud Backup,Software,13,120.00,1560.00
+886,78,2025-11-24,East,Docking Station,Hardware,2,179.00,358.00
+887,30,2025-11-24,East,Office Suite,Software,5,99.00,495.00
+888,119,2025-11-24,East,Support Plan,Services,14,300.00,4200.00
+889,61,2025-11-25,East,Office Suite,Software,18,99.00,1782.00
+890,98,2025-11-25,West,Docking Station,Hardware,10,179.00,1790.00
+891,194,2025-11-26,South,Antivirus,Software,11,45.00,495.00
+892,103,2025-11-27,South,Docking Station,Hardware,3,179.00,537.00
+893,84,2025-11-27,South,Docking Station,Hardware,7,179.00,1253.00
+894,165,2025-11-27,West,Mouse,Accessories,6,29.00,174.00
+895,72,2025-11-27,South,Laptop,Hardware,2,1199.00,2398.00
+896,182,2025-11-27,East,Docking Station,Hardware,18,179.00,3222.00
+897,177,2025-11-28,South,Headset,Accessories,2,89.00,178.00
+898,20,2025-11-28,South,Laptop,Hardware,16,1199.00,19184.00
+899,159,2025-11-28,East,Keyboard,Accessories,10,59.00,590.00
+900,198,2025-11-29,East,Docking Station,Hardware,4,179.00,716.00
+901,144,2025-11-29,South,Support Plan,Services,19,300.00,5700.00
+902,61,2025-11-29,West,Monitor,Hardware,1,249.00,249.00
+903,58,2025-11-30,South,Laptop,Hardware,19,1199.00,22781.00
+904,194,2025-11-30,South,Docking Station,Hardware,14,179.00,2506.00
+905,61,2025-11-30,South,Office Suite,Software,2,99.00,198.00
+906,84,2025-12-01,West,Antivirus,Software,6,45.00,270.00
+907,103,2025-12-01,West,Cloud Backup,Software,18,120.00,2160.00
+908,135,2025-12-01,North,Cloud Backup,Software,12,120.00,1440.00
+909,58,2025-12-02,South,Support Plan,Services,16,300.00,4800.00
+910,58,2025-12-02,East,Docking Station,Hardware,9,179.00,1611.00
+911,58,2025-12-02,East,Laptop,Hardware,3,1199.00,3597.00
+912,173,2025-12-03,South,Headset,Accessories,9,89.00,801.00
+913,51,2025-12-03,North,Monitor,Hardware,12,249.00,2988.00
+914,3,2025-12-03,West,Laptop,Hardware,11,1199.00,13189.00
+915,51,2025-12-03,South,Keyboard,Accessories,4,59.00,236.00
+916,78,2025-12-03,East,Keyboard,Accessories,4,59.00,236.00
+917,82,2025-12-03,South,Keyboard,Accessories,11,59.00,649.00
+918,137,2025-12-04,East,Support Plan,Services,6,300.00,1800.00
+919,119,2025-12-04,North,Monitor,Hardware,4,249.00,996.00
+920,135,2025-12-04,West,Mouse,Accessories,7,29.00,203.00
+921,159,2025-12-05,South,Cloud Backup,Software,3,120.00,360.00
+922,192,2025-12-05,West,Monitor,Hardware,2,249.00,498.00
+923,29,2025-12-05,South,Mouse,Accessories,10,29.00,290.00
+924,102,2025-12-05,East,Cloud Backup,Software,16,120.00,1920.00
+925,135,2025-12-06,South,Docking Station,Hardware,3,179.00,537.00
+926,165,2025-12-06,West,Monitor,Hardware,12,249.00,2988.00
+927,159,2025-12-06,West,Monitor,Hardware,3,249.00,747.00
+928,31,2025-12-07,North,Support Plan,Services,14,300.00,4200.00
+929,150,2025-12-07,East,Monitor,Hardware,8,249.00,1992.00
+930,143,2025-12-07,East,Monitor,Hardware,15,249.00,3735.00
+931,75,2025-12-07,South,Headset,Accessories,3,89.00,267.00
+932,119,2025-12-07,South,Office Suite,Software,4,99.00,396.00
+933,19,2025-12-09,East,Antivirus,Software,1,45.00,45.00
+934,144,2025-12-10,West,Antivirus,Software,3,45.00,135.00
+935,31,2025-12-10,North,Mouse,Accessories,4,29.00,116.00
+936,19,2025-12-10,West,Support Plan,Services,3,300.00,900.00
+937,175,2025-12-10,South,Cloud Backup,Software,8,120.00,960.00
+938,98,2025-12-11,West,Laptop,Hardware,10,1199.00,11990.00
+939,179,2025-12-11,East,Support Plan,Services,20,300.00,6000.00
+940,78,2025-12-11,North,Laptop,Hardware,9,1199.00,10791.00
+941,63,2025-12-11,West,Headset,Accessories,12,89.00,1068.00
+942,132,2025-12-12,North,Headset,Accessories,4,89.00,356.00
+943,3,2025-12-12,South,Docking Station,Hardware,1,179.00,179.00
+944,144,2025-12-13,South,Cloud Backup,Software,5,120.00,600.00
+945,192,2025-12-13,East,Headset,Accessories,12,89.00,1068.00
+946,119,2025-12-14,South,Monitor,Hardware,13,249.00,3237.00
+947,98,2025-12-15,East,Monitor,Hardware,15,249.00,3735.00
+948,11,2025-12-16,East,Keyboard,Accessories,15,59.00,885.00
+949,78,2025-12-16,West,Office Suite,Software,1,99.00,99.00
+950,192,2025-12-17,West,Office Suite,Software,8,99.00,792.00
+951,9,2025-12-17,East,Headset,Accessories,2,89.00,178.00
+952,4,2025-12-17,South,Docking Station,Hardware,20,179.00,3580.00
+953,30,2025-12-18,East,Monitor,Hardware,3,249.00,747.00
+954,75,2025-12-18,North,Mouse,Accessories,13,29.00,377.00
+955,120,2025-12-18,West,Antivirus,Software,14,45.00,630.00
+956,61,2025-12-18,East,Antivirus,Software,4,45.00,180.00
+957,11,2025-12-18,East,Keyboard,Accessories,16,59.00,944.00
+958,9,2025-12-19,North,Headset,Accessories,15,89.00,1335.00
+959,62,2025-12-19,North,Cloud Backup,Software,19,120.00,2280.00
+960,182,2025-12-19,North,Cloud Backup,Software,5,120.00,600.00
+961,43,2025-12-19,West,Antivirus,Software,16,45.00,720.00
+962,119,2025-12-19,North,Docking Station,Hardware,17,179.00,3043.00
+963,4,2025-12-19,West,Office Suite,Software,7,99.00,693.00
+964,66,2025-12-20,South,Laptop,Hardware,13,1199.00,15587.00
+965,6,2025-12-20,North,Monitor,Hardware,1,249.00,249.00
+966,135,2025-12-20,West,Laptop,Hardware,2,1199.00,2398.00
+967,179,2025-12-20,East,Docking Station,Hardware,1,179.00,179.00
+968,31,2025-12-21,South,Keyboard,Accessories,6,59.00,354.00
+969,198,2025-12-21,North,Office Suite,Software,10,99.00,990.00
+970,136,2025-12-22,South,Headset,Accessories,11,89.00,979.00
+971,43,2025-12-22,North,Office Suite,Software,5,99.00,495.00
+972,58,2025-12-22,West,Antivirus,Software,19,45.00,855.00
+973,63,2025-12-23,West,Cloud Backup,Software,17,120.00,2040.00
+974,192,2025-12-23,North,Docking Station,Hardware,19,179.00,3401.00
+975,137,2025-12-23,North,Docking Station,Hardware,18,179.00,3222.00
+976,98,2025-12-23,North,Office Suite,Software,12,99.00,1188.00
+977,144,2025-12-24,West,Docking Station,Hardware,10,179.00,1790.00
+978,194,2025-12-24,West,Laptop,Hardware,17,1199.00,20383.00
+979,63,2025-12-24,East,Mouse,Accessories,19,29.00,551.00
+980,19,2025-12-24,West,Keyboard,Accessories,15,59.00,885.00
+981,179,2025-12-24,South,Antivirus,Software,14,45.00,630.00
+982,165,2025-12-25,East,Support Plan,Services,1,300.00,300.00
+983,175,2025-12-25,North,Mouse,Accessories,9,29.00,261.00
+984,75,2025-12-26,North,Antivirus,Software,17,45.00,765.00
+985,198,2025-12-26,West,Mouse,Accessories,18,29.00,522.00
+986,60,2025-12-27,North,Mouse,Accessories,7,29.00,203.00
+987,160,2025-12-28,South,Keyboard,Accessories,10,59.00,590.00
+988,19,2025-12-28,West,Monitor,Hardware,3,249.00,747.00
+989,182,2025-12-28,East,Office Suite,Software,20,99.00,1980.00
+990,119,2025-12-29,West,Docking Station,Hardware,3,179.00,537.00
+991,165,2025-12-30,South,Headset,Accessories,6,89.00,534.00
+992,84,2025-12-30,West,Cloud Backup,Software,16,120.00,1920.00
+993,3,2025-12-30,North,Headset,Accessories,7,89.00,623.00
+994,103,2025-12-30,North,Mouse,Accessories,13,29.00,377.00
+995,29,2025-12-31,East,Keyboard,Accessories,8,59.00,472.00
+996,143,2025-12-31,West,Antivirus,Software,10,45.00,450.00
+997,58,2025-12-31,North,Antivirus,Software,3,45.00,135.00
+998,61,2025-12-31,North,Support Plan,Services,17,300.00,5100.00
+999,135,2025-12-31,South,Keyboard,Accessories,15,59.00,885.00
+1000,31,2025-12-31,North,Keyboard,Accessories,5,59.00,295.00

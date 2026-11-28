@@ -18,6 +18,8 @@ from pathlib import Path
 
 import yaml
 
+from oc_fastmcp.lib.paths import find_repo_root
+
 DOCS_URL = "https://gofastmcp.com/docs/"
 REPO_BLOB_URL = "https://github.com/PrefectHQ/fastmcp/blob/{ref}/examples/"
 SKIP_DIRS = {"v2", "v3", "snippets"}
@@ -66,15 +68,6 @@ class Section:
 
 
 # --------------------------------------------------------------------------- paths
-
-
-def find_repo_root(start: Path | None = None) -> Path:
-    """Return the nearest ancestor of ``start`` (default: this file) holding pyproject.toml."""
-    here = (start or Path(__file__)).resolve()
-    for candidate in (here, *here.parents):
-        if (candidate / "pyproject.toml").is_file():
-            return candidate
-    raise FileNotFoundError(f"No pyproject.toml above {here}")
 
 
 def default_docs_dir(version: str, repo_root: Path | None = None) -> Path:

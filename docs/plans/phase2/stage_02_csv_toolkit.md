@@ -1,6 +1,6 @@
 # Stage 02: CSV toolkit (library + server + client)
 
-**Type:** core · **Depends on:** — · **Status:** not started
+**Type:** core · **Depends on:** — · **Status:** done 2026-11-28 ([plan and results](stage_02_csv_toolkit_plan.md))
 
 ## Goal
 A CSV toolkit that later stages all build on. A plain Python library holds the logic, and a hand-wired FastMCP server exposes it in two styles:
