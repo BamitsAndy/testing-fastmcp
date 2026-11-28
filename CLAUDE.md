@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–03 (local docs, CSV toolkit, generator) are done; next is the combined 04 + 06 session or 05.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–03 (local docs, CSV toolkit, generator) are done; next is the combined 04 + 06 session or 05.** Open item: confirm the `fastmcp-docs-local` MCP server loads in Claude Code and `search_docs` works (Stage 01 check 5; it was added to `.mcp.json` mid-session, so it needs a fresh session). Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
