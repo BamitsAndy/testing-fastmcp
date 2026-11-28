@@ -106,3 +106,50 @@ def test_remote_docs_is_opt_in_and_lazy():
     assert isinstance(mounted, FastMCPProvider)
     assert isinstance(mounted.server, FastMCPProxy)
     assert gateway_module.REMOTE_DOCS_URL == "https://gofastmcp.com/mcp"
+
+
+# --------------------------------------------------------------------------- discovery (Stage 05)
+
+
+@pytest.mark.parametrize(
+    ("discovery", "listed"),
+    [
+        ("bm25", ["search_tools", "call_tool"]),
+        ("regex", ["search_tools", "call_tool"]),
+        ("code", ["search", "get_schema", "execute"]),
+    ],
+)
+async def test_discovery_modes_list_only_meta_tools(discovery, listed):
+    async with Client(build_gateway(discovery=discovery)) as client:
+        assert [t.name for t in await client.list_tools()] == listed
+        # Hidden tools stay callable by name in every mode.
+        assert (await client.call_tool("hello_add", {"a": 2, "b": 3})).data == 5
+
+
+async def test_search_modes_find_and_call_tools():
+    async with Client(build_gateway(discovery="bm25")) as client:
+        found = (await client.call_tool("search_tools", {"query": "count rows dataset"})).data
+        assert "csv_count" in [t["name"] for t in found]
+        result = await client.call_tool(
+            "call_tool", {"name": "csv_count", "arguments": {"dataset": "staff"}}
+        )
+        assert result.structured_content == {"result": 5}
+    async with Client(build_gateway(discovery="regex")) as client:
+        found = (await client.call_tool("search_tools", {"pattern": "^csv_top"})).data
+        assert [t["name"] for t in found] == ["csv_top_n"]
+
+
+async def test_code_mode_execute_through_gateway():
+    code = (
+        "n = await call_tool('csv_count', {'dataset': 'staff'})\n"
+        "s = await call_tool('csv_column_stats', {'dataset': 'staff', 'column': 'salary'})\n"
+        "return {'rows': n['result'], 'max': s['max']}"
+    )
+    async with Client(build_gateway(discovery="code")) as client:
+        result = await client.call_tool("execute", {"code": code})
+    assert result.structured_content == {"rows": 5, "max": 110000}
+
+
+def test_unknown_discovery_mode():
+    with pytest.raises(ValueError, match="Unknown discovery mode 'fast'"):
+        build_gateway(discovery="fast")

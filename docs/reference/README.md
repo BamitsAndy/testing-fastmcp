@@ -1,7 +1,7 @@
 # Reference
 
 - **Local, version-matched docs:** the `fastmcp-docs-local` MCP server (`src/oc_fastmcp/servers/docs_local.py`) serves the FastMCP repo's `docs/` and `examples/` at tag `v4.2.6`, from `.cache/fastmcp-docs/v4.2.6/`. Fetch with `uv run python -m oc_fastmcp.scripts.fetch_docs`. See the [stage 01 plan](../plans/phase2/stage_01_local_docs_plan.md).
-- **Findings notes:** [composition_proxy.md](composition_proxy.md) (Stage 04), [skills_over_mcp.md](skills_over_mcp.md) (Stage 06), [creation_patterns.md](creation_patterns.md) (Stage 03).
+- **Findings notes:** [composition_proxy.md](composition_proxy.md) (Stage 04), [discovery.md](discovery.md) (Stage 05), [skills_over_mcp.md](skills_over_mcp.md) (Stage 06), [creation_patterns.md](creation_patterns.md) (Stage 03).
 - **Host-support matrix:** [host_support.md](host_support.md): which features work in the FastMCP Client, Claude Code and opencode.
 - `llms.txt`: snapshot of https://gofastmcp.com/docs/llms.txt, fetched **2026-11-28** (598 lines). Tracks `main`.
 

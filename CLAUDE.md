@@ -1,7 +1,7 @@
 # oc_fastmcp — CLAUDE.md
 
 ## Purpose and phase
-Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–04 and 06 are done; next is 05.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
+Local Python sandbox for building and testing **FastMCP** servers and clients from Claude Code, then using them from **opencode** with locally hosted LLMs. **Current phase: Phase 2. Stages 01–06 are done; next is 07.** Start with `docs/plans/phase2/skeleton.md`. Each stage gets its own plan-mode session, kicked off with the prompt at the bottom of its `stage_NN_*.md` primer. Put out-of-scope ideas in `docs/plans/phase2_backlog.md`; do not build them unasked.
 
 ## Toolchain rules
 - Use **uv** for every Python operation. Never call `pip` directly. The venv is `.venv/`, Python is pinned to **3.13** in `.python-version`.
@@ -64,7 +64,12 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - Gateway (`gateway`: mounts hello → `hello_*`, csv → `csv_*`, skills un-namespaced; `.mcp.json` entry `oc-gateway`; see `docs/reference/composition_proxy.md`):
   - `uv run fastmcp list src/oc_fastmcp/servers/gateway.py --skills` · `uv run fastmcp call src/oc_fastmcp/servers/gateway.py csv_count dataset=people`
   - Remote docs under `docs_*`: `OC_FASTMCP_GATEWAY_REMOTE=1`, which only works in-process or with `fastmcp run` (try `uv run python experiments/04_proxy/dev_gateway.py`)
-- Labs: `experiments/04_proxy/` and `experiments/06_skills/` (each has a README).
+  - Discovery mode: `OC_FASTMCP_GATEWAY_DISCOVERY=plain|bm25|regex|code` (`.mcp.json` entry `oc-gateway-code` = Code Mode: `search`, `get_schema`, `execute`). Code Mode needs the `fastmcp[code-mode]` extra (installed).
+- Discovery lab (`experiments/05_discovery/`, see `docs/reference/discovery.md`):
+  - Benchmark: `uv run python experiments/05_discovery/benchmark.py` · Code Mode demo + sandbox limits: `uv run python experiments/05_discovery/code_mode_demo.py`
+  - `uv run fastmcp list experiments/05_discovery/code_mode_server.py` → only `search`, `get_schema`, `execute` (84-tool catalog)
+- Labs: `experiments/04_proxy/`, `experiments/05_discovery/` and `experiments/06_skills/` (each has a README). Lab tests live in `tests/experiments/` (its conftest puts the lab folders on `sys.path`).
+- `pytest-timeout` is on: `timeout = 120` per test (`pyproject.toml`).
 - `fastmcp list/call <file.py>` does **not** pass project env vars (`OC_FASTMCP_*`) to the server: the stdio client forwards only a safe list. Use HTTP, an MCP config `env`, or `StdioTransport(env=...)`.
 - A source containing `:` (e.g. `"uv run fastmcp run https://..."`) needs `fastmcp list --command "..."`.
 - Windows: `fastmcp call` output garbles non-ASCII (e.g. `…`) unless `PYTHONIOENCODING=utf-8` is set.

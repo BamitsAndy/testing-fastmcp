@@ -15,7 +15,7 @@ Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/
 - Stretch (decision-model gate, logging, other capabilities): [stage 11](phase2/stage_11_stretch.md).
 
 ## Still backlog
-- Optional test plugins the FastMCP repo uses: `pytest-timeout`, `pytest-xdist`, `inline-snapshot`. Adopt on demand (stage 05 is the likely first user).
+- Optional test plugins the FastMCP repo uses: `pytest-xdist`, `inline-snapshot`. Adopt on demand. (`pytest-timeout` was adopted in Stage 05.)
 - Embeddings / vector search over the docs (if stage 01's plain search falls short).
 
 ## New ideas (add below)
@@ -29,3 +29,6 @@ Ideas deferred from Phase 1. Most are now promoted to Phase 2 stages: see `docs/
 - (Stage 04) An `oc-gateway-remote` `.mcp.json` entry with `env: {OC_FASTMCP_GATEWAY_REMOTE: "1"}`, if a host needs the docs proxy.
 - (Stage 06) A sync script that installs MCP-served skills into `.claude/skills/` (`read_skill` + `to_directory`), because Claude Code doesn't surface MCP skills natively (confirmed in S10). `experiments/06_skills/read_skills.py --install` is the seed.
 - (Stage 06) `SkillManifestProvider` over a non-file store (SQLite).
+- (Stage 05) A slimmer BM25 `search_result_serializer` (name + one-line description + required params): a search currently returns ~8 K chars of full schemas.
+- (Stage 05 → 09) Run the benchmark tasks with real local models in each discovery mode and record the success rate, not just the cost.
+- (Stage 05) Auth-scoped session visibility (`ctx.enable_components`): without auth it leaks (in-memory) or raises (HTTP) on modern connections.

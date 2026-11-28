@@ -10,6 +10,12 @@
       "command": "uv",
       "args": ["run", "python", "-m", "oc_fastmcp.servers.gateway"]
     },
+    "oc-gateway-code": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "oc_fastmcp.servers.gateway"],
+      "env": { "OC_FASTMCP_GATEWAY_DISCOVERY": "code" }
+    },
     "fastmcp-docs": {
       "type": "http",
       "url": "https://gofastmcp.com/mcp"

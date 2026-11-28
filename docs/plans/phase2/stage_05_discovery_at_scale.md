@@ -1,6 +1,6 @@
 # Stage 05: Discovery at scale (Tool Search, Code Mode, visibility)
 
-**Type:** lab · **Depends on:** 03 (large generated catalog), 02 · **Status:** not started
+**Type:** lab · **Depends on:** 03 (large generated catalog), 02 · **Status:** done 2026-11-28 (including the Claude Code check of Code Mode, `oc-gateway-code`). Plan + results: [stage_05_discovery_at_scale_plan.md](stage_05_discovery_at_scale_plan.md). Findings: `docs/reference/discovery.md`.
 
 ## Goal
 Work out how to expose big tool catalogs without flooding the model's context:

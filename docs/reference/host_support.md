@@ -27,6 +27,11 @@ Which FastMCP features work in which host. Every lab adds rows. Started in Stage
 | MCP-served skills (`skills/list`, SEP-2640) | ✅ | ❌ [9] | untested | 06 |
 | Skill files as `skill://` resources | ✅ | ✅ [9] | untested | 06 |
 | `ResourcesAsTools` (skills for tools-only hosts) | ✅ | not needed (resources work) | untested | 06 |
+| Tool Search (BM25 / Regex transforms) | ✅ [11] | untested | untested | 05 |
+| Code Mode (server `CodeMode` transform) | ✅ [12] | ✅ [14] `oc-gateway-code` | untested | 05 |
+| Code Mode (client `CodeModeClient`) | ✅ | n/a (client-side) | n/a | 05 |
+| Visibility by tag (`disable(tags=...)`) | ✅ | untested | untested | 05 |
+| Per-session unlock (`ctx.enable_components`) | ⚠️ [13] | untested | untested | 05 |
 
 ## Notes
 1. Claude Code starts stdio servers from the session's cwd, so `fastmcp run src/...py` fails
@@ -49,3 +54,7 @@ Which FastMCP features work in which host. Every lab adds rows. Started in Stage
 8. Claude Code doesn't list resource templates (`ListMcpResourcesTool` showed only static resources), but `ReadMcpResourceTool` reads a templated URI you already know (`csv://csv/people/schema` worked).
 9. Claude Code doesn't surface MCP-served skills as skills: after connecting `oc-gateway`, `/skills` reported "No changes" and `csv-analysis` didn't join the session's skill list. It only sees the skill files as ordinary resources. To make the model use one, point it there (server `instructions`, an `@`-mention), or install the skill locally (`read_skill` + `to_directory`, `experiments/06_skills/read_skills.py --install .claude/skills`).
 10. Claude Code shows the server's `instructions` to the model under "MCP Server Instructions". The gateway's text ("read skill://csv-analysis/SKILL.md first") is the effective way to steer the model to an MCP-served skill.
+11. Hidden tools stay callable by exact name. The search results are full tool schemas (BM25: ~8 K chars for 5 hits). See [discovery.md](discovery.md).
+12. Needs the `fastmcp[code-mode]` extra (pydantic-monty). Experimental in 4.2.6. `call_tool` inside `execute` returns structured content (`{"result": x}` for primitives).
+13. Scoped per session only on legacy (2025-11-25) connections. On modern connections without auth it leaks to every client in-memory and raises over HTTP.
+14. Verified 2026-11-28: `oc-gateway-code` lists only `search`, `get_schema`, `execute` (`mcp__oc-gateway-code__*`). For the T3 question ("profile people, then the mean salary for names containing 'an'") the model ran `search` → `get_schema` → one `execute` chaining `csv_profile_dataset`, `csv_column_stats` and `csv_count`: 200 rows, mean salary 62,349; 95 matches, mean 59,746.32, the same as plain `oc-gateway`. The model's first script hit the sandbox's generator-expression gotcha ([discovery.md](discovery.md) gotcha 7) and recovered with a loop. With both entries connected and no mention of Code Mode, the model chose the plain `oc-gateway` tools.
