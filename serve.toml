@@ -1,0 +1,52 @@
+# HTTP launch registry for `oc-serve` (src/oc_fastmcp/scripts/serve.py).
+# See docs/reference/serving_http.md.
+#
+# Per server:
+#   target   module ("pkg.mod", attr defaults to `mcp`), "pkg.mod:attr", or "path/file.py[:attr]"
+#            (relative paths resolve against this file's folder)
+#   port     TCP port; (host, port) must be unique
+#   host     optional, overrides [defaults].host
+#   path     optional MCP path, overrides [defaults].path
+#   default  true = started by a bare `oc-serve up` / `oc-serve fg`
+#   env      extra environment; relative values for keys ending _DIR, _PATH or _FILE
+#            resolve against this file's folder
+
+[defaults]
+host = "127.0.0.1"
+path = "/mcp"
+
+[servers.hello]
+target = "oc_fastmcp.servers.hello"
+port = 8765
+default = true
+
+[servers.csv]
+target = "oc_fastmcp.servers.csv_server"
+port = 8766
+default = true
+env = { OC_FASTMCP_DATA_DIR = "data" }
+
+[servers.docs-local]
+target = "oc_fastmcp.servers.docs_local"
+port = 8767
+default = true
+
+[servers.gateway]
+target = "oc_fastmcp.servers.gateway"
+port = 8768
+default = true
+env = { OC_FASTMCP_DATA_DIR = "data" }
+
+[servers.gateway-code]
+target = "oc_fastmcp.servers.gateway"
+port = 8769
+env = { OC_FASTMCP_DATA_DIR = "data", OC_FASTMCP_GATEWAY_DISCOVERY = "code" }
+
+[servers.csv-dashboard]
+target = "oc_fastmcp.servers.csv_dashboard"
+port = 8770
+env = { OC_FASTMCP_DATA_DIR = "data" }
+
+[servers.skills]
+target = "oc_fastmcp.servers.skills_server"
+port = 8771
