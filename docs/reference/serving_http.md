@@ -4,14 +4,16 @@ Code: `src/oc_fastmcp/scripts/serve.py`, registry `serve.toml`, wrappers `serve.
 tests `tests/test_serve.py`.
 
 ## Why
-The `.mcp.json` entries are stdio: the harness starts and stops each server itself. `oc-serve`
-starts servers over **HTTP** ahead of time instead. One running process can serve Claude Code and
-opencode together, start-up cost is paid once, and each server's env (`OC_FASTMCP_*`) lives in one
-registry. stdio stays the default in `.mcp.json`.
+`oc-serve` starts servers over **HTTP** ahead of time, so the harness doesn't launch a stdio copy
+of each one. One running process can serve Claude Code and opencode together, start-up cost is
+paid once, and each server's env (`OC_FASTMCP_*`) lives in one registry. Since 2026-11-29 the
+project `.mcp.json` points at these HTTP servers (`fastmcp-docs-local`, `oc-gateway`,
+`oc-gateway-code`, `oc-csv-dashboard`), so **run `uv run oc-serve up` before starting Claude
+Code**, or those entries fail to connect. The old stdio commands are in git history (b61d887).
 
 ## Commands
 ```sh
-uv run oc-serve up                 # servers with default = true (hello, csv, docs-local, gateway)
+uv run oc-serve up                 # servers with default = true (all but skills)
 uv run oc-serve up --all           # every registry entry; or name them: up gateway-code skills
 uv run oc-serve status             # NAME PORT PID STATE URL   (--json for scripts)
 uv run oc-serve logs gateway -f    # .cache/run/gateway.log (-n N lines)
@@ -35,8 +37,8 @@ port but `oc-serve` didn't start it). `up` refuses a port that is already taken.
 | csv | 8766 | `oc_fastmcp.servers.csv_server` | yes | `OC_FASTMCP_DATA_DIR=data` |
 | docs-local | 8767 | `oc_fastmcp.servers.docs_local` | yes | |
 | gateway | 8768 | `oc_fastmcp.servers.gateway` | yes | `OC_FASTMCP_DATA_DIR=data` |
-| gateway-code | 8769 | `oc_fastmcp.servers.gateway` | | `+ OC_FASTMCP_GATEWAY_DISCOVERY=code` |
-| csv-dashboard | 8770 | `oc_fastmcp.servers.csv_dashboard` | | `OC_FASTMCP_DATA_DIR=data` |
+| gateway-code | 8769 | `oc_fastmcp.servers.gateway` | yes | `+ OC_FASTMCP_GATEWAY_DISCOVERY=code` |
+| csv-dashboard | 8770 | `oc_fastmcp.servers.csv_dashboard` | yes | `OC_FASTMCP_DATA_DIR=data` |
 | skills | 8771 | `oc_fastmcp.servers.skills_server` | | |
 
 Keys per `[servers.NAME]`: `target` (`pkg.mod`, `pkg.mod:attr`, or `path/file.py[:attr]`, attr
@@ -50,7 +52,9 @@ defaults (`serve.toml`, `.cache/run/`).
 ## Using them from a harness
 - Claude Code: `uv run oc-serve config claude > .cache/mcp-http.json`, then
   `claude --strict-mcp-config --mcp-config .cache/mcp-http.json`. Or paste the entries into
-  `.mcp.json`. Names get the prefix `oc-http-`, so they don't clash with the stdio entries.
+  `.mcp.json`. Names get the prefix `oc-http-` (`--prefix ""` drops it). The project `.mcp.json`
+  already holds the docs-local, gateway, gateway-code and csv-dashboard entries under their old
+  names, so tool names such as `mcp__oc-gateway__csv_count` didn't change.
   Verified 2026-11-29: a headless `claude -p --permission-mode default ...` called
   `mcp__oc-http-hello__greet` ("Hello, HTTP!") and `mcp__oc-http-gateway__csv_count` (200).
 - opencode: paste the `mcp` block from `config opencode` into `opencode.json(c)`. Entries are

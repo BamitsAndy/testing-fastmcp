@@ -80,6 +80,7 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 ' | uv run fastmcp call http://127.0.0.1:8765/mcp delete_rows dataset=people 'where=[...]' --auth none`.
   - Apps: `uv run fastmcp dev apps experiments/08_hil/hil_apps.py --no-reload`. Claude Code: `claude --strict-mcp-config --mcp-config experiments/08_hil/claude_hil.json` from the repo root; headless `claude -p` answers every prompt with cancel.
 - HTTP launcher (`oc-serve`, registry `serve.toml`, pids and logs in `.cache/run/`; see `docs/reference/serving_http.md`):
+  - **`.mcp.json` points at these HTTP servers** (docs-local, gateway, gateway-code, csv-dashboard): run `uv run oc-serve up` before starting Claude Code.
   - `uv run oc-serve up [NAMES|--all]` · `status` · `logs NAME [-f]` · `down [NAMES]` · `fg [NAMES]` (Ctrl-C stops all). Ports: hello 8765, csv 8766, docs-local 8767, gateway 8768, gateway-code 8769, csv-dashboard 8770, skills 8771.
   - Harness config: `uv run oc-serve config claude|opencode [NAMES]` (names prefixed `oc-http-`). From any cwd: `.\serve.ps1 ...` / `./serve.sh ...`.
   - Readiness is a `Client` connect: `client.ping()` gets "Method not found" over 2026-07-28 HTTP.

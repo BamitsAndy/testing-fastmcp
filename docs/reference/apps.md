@@ -70,6 +70,7 @@ LOGS=1 experiments/07_apps/screenshot/devshot.sh ...   # also saves the dev UI's
 ### Re-running the Claude Code host check
 ```
 # mcp.json holds only {"mcpServers": {"oc-csv-dashboard": <the .mcp.json entry>}}
+# that entry is HTTP now: start the server first with `uv run oc-serve up csv-dashboard`
 claude -p --model haiku --permission-mode default --strict-mcp-config --mcp-config mcp.json --allowedTools "mcp__oc-csv-dashboard__csv_dashboard" --output-format json "List your mcp__oc-csv-dashboard tools, call csv_dashboard, quote the first 300 chars of the raw result."
 ```
 - `--permission-mode default` is needed: a nested `claude -p` inherited plan mode and refused the call.

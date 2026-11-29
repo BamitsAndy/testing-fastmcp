@@ -40,11 +40,13 @@ env = { OC_FASTMCP_DATA_DIR = "data" }
 [servers.gateway-code]
 target = "oc_fastmcp.servers.gateway"
 port = 8769
+default = true
 env = { OC_FASTMCP_DATA_DIR = "data", OC_FASTMCP_GATEWAY_DISCOVERY = "code" }
 
 [servers.csv-dashboard]
 target = "oc_fastmcp.servers.csv_dashboard"
 port = 8770
+default = true
 env = { OC_FASTMCP_DATA_DIR = "data" }
 
 [servers.skills]

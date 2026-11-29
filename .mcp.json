@@ -1,25 +1,20 @@
 {
   "mcpServers": {
     "fastmcp-docs-local": {
-      "type": "stdio",
-      "command": "uv",
-      "args": ["run", "python", "-m", "oc_fastmcp.servers.docs_local"]
+      "type": "http",
+      "url": "http://127.0.0.1:8767/mcp"
     },
     "oc-gateway": {
-      "type": "stdio",
-      "command": "uv",
-      "args": ["run", "python", "-m", "oc_fastmcp.servers.gateway"]
+      "type": "http",
+      "url": "http://127.0.0.1:8768/mcp"
     },
     "oc-gateway-code": {
-      "type": "stdio",
-      "command": "uv",
-      "args": ["run", "python", "-m", "oc_fastmcp.servers.gateway"],
-      "env": { "OC_FASTMCP_GATEWAY_DISCOVERY": "code" }
+      "type": "http",
+      "url": "http://127.0.0.1:8769/mcp"
     },
     "oc-csv-dashboard": {
-      "type": "stdio",
-      "command": "uv",
-      "args": ["run", "python", "-m", "oc_fastmcp.servers.csv_dashboard"]
+      "type": "http",
+      "url": "http://127.0.0.1:8770/mcp"
     },
     "fastmcp-docs": {
       "type": "http",
