@@ -1,0 +1,8 @@
+# State of the oc_fastmcp -> fmcp-builder sync. scripts/delta.py reads it.
+# Update last_source_commit (to the HEAD that delta.py prints) and last_sync after each sync.
+source_path = "D:/git/testing-fastmcp"
+target_path = "D:/git/fmcp-builder"
+last_source_commit = "ee69b4c6c0f4affb435b309f05d95eefb21a05a3"
+last_sync = "2026-12-01"
+okf_version = "0.3"
+fastmcp_version = "4.2.6"

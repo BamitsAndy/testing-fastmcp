@@ -35,6 +35,7 @@ Local Python sandbox for building and testing **FastMCP** servers and clients fr
 - `.cache/` (gitignored): fetched docs.
 - `tests/`: pytest. Test servers through the in-memory `Client(mcp)` (no network). `asyncio_mode = "auto"`, so no `@pytest.mark.asyncio`.
 - `data/`: seeded sample datasets `people.csv` and `sales.csv` (regenerate with `uv run python -m oc_fastmcp.scripts.make_sample_data`, and don't hand-edit them: a test checks they match the generator). `experiments/`: throwaway scripts (never imported by `src/`).
+- `.claude/skills/sync-fmcp-builder/`: syncs findings, helpers and the docs snapshot into the offline builder kit `D:\git\fmcp-builder` (only what changed since the last sync; source map and `scripts/delta.py`).
 - `docs/plans/`: phase plans and backlog. `docs/plans/phase2/` holds the outcomes, the skeleton plan and the stage primers. `docs/reference/`: notes, version mapping, llms.txt snapshot, findings notes, host matrix (`host_support.md`).
 
 ## Run commands (verified 2026-11-28)
